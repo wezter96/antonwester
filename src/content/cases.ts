@@ -890,8 +890,8 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
       tagline: 'enterprise copy governance where AI writes the first draft',
       h1: 'Copyset: enterprise copy governance where AI writes the first draft',
       seo: {
-        title: 'Copyset: Enterprise Copy Governance & Localization | Anton Wester',
-        description: 'Copyset keeps product copy and translations on your own servers, with four-eyes review, AI that repairs its own mistakes, package diffs, a white-label Studio and a SHA-256 audit chain.',
+        title: 'Copyset: Enterprise Copy Governance | Anton Wester',
+        description: 'Copyset keeps product copy and translations on your own servers with four-eyes review, self-repairing AI, package diffs and a SHA-256 audit chain.',
       },
       url: 'https://copyset.antonwester.se',
       privateLabel: null,

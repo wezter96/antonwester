@@ -49,6 +49,13 @@ export const privacy: Record<Locale, PrivacyContent> = {
           'De ligger kvar i min inkorg och min kalender så länge det behövs för det. Skriv till mig om du vill se eller radera dina uppgifter.',
         ],
       },
+      {
+        h: 'GDPR och dina rättigheter',
+        p: [
+          'Det vi behandlar för dig är din e-postadress, namn, företag, meddelande och IP-adress vid bokningar. Som besökare har du rätt till tillgång till, rätt till radering och rätt att begränsa bearbetningen; fråga om du vill ha det.',
+          'Uppgifterna stannar här under tiden det behövs för bokningen eller meddelandet. ingen data delas med tredje part utöver det som krävs, och sidan finns på en säker anslutning (HTTPS).',
+        ],
+      },
     ],
   },
   en: {
@@ -86,6 +93,13 @@ export const privacy: Record<Locale, PrivacyContent> = {
         p: [
           'I use the details to answer you and to hold the meeting.',
           'They stay in my mailbox and calendar as long as that takes. Write to me if you want to see or delete your data.',
+        ],
+      },
+      {
+        h: 'GDPR and your rights',
+        p: [
+          'What we process for you is your email address, name, company, message and the IP address during bookings. As a visitor you have the right to access, the right to deletion and the right to restrict processing; ask and we will give it.',
+          'The data stays here for as long as it is needed for the booking or the message. Nothing is shared with third parties beyond what is needed, and the site runs on a secure connection (HTTPS).',
         ],
       },
     ],

@@ -5,6 +5,9 @@ import { respond } from './chat.js';
 import { book, slots } from './booking.js';
 import { buildMessage, FROM, ORIGIN, readSubmission } from './mail.js';
 
+// static pages get a content security policy and frame protection (added after the site audit found neither)
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -15,7 +18,13 @@ export default {
       if (request.method !== method) return new Response('Method not allowed', { status: 405, headers: { Allow: method } });
       return isSlots ? slots(request, env) : book(request, env, (from, to, raw) => env.MAIL.send(new EmailMessage(from, to, raw)));
     }
-    if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request);
+    if (url.pathname !== '/api/contact') {
+      const res = await env.ASSETS.fetch(request);
+      const headers = new Headers(res.headers);
+      headers.set('Content-Security-Policy', CSP);
+      headers.set('X-Frame-Options', 'DENY');
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
 
     const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');

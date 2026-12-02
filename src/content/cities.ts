@@ -35,8 +35,9 @@ const defs: Record<CityId, CityDef> = {
       en: 'AI consultant in Stenungsund. I help chemical companies and their suppliers let AI handle reports and paperwork, so time is freed for other work.',
     },
     local: {
-      sv: ['Kemiföretagen runt Stenungsund måste kunna spåra allt. Skiftrapporter, avvikelser och miljörapporter skrivs varje dag, ofta i flera olika system.', 'Jag börjar med att följa ett flöde, till exempel hur en avvikelse blir en rapport. Sedan tar jag bort handarbetet. Människor godkänner det som ska godkännas.'],
-      en: ['The chemical companies around Stenungsund must be able to trace everything. Shift reports, deviations and environmental reports are written every day, often in several systems.', 'I start by following one flow, such as how a deviation becomes a report. Then I remove the manual work. People approve what needs approving.'],
+      sv: ['Kemiföretagen runt Stenungsund måste kunna spåra allt. Skiftrapporter, avvikelser och miljörapporter skrivs varje dag, ofta i flera olika system.', 'Jag börjar med att följa ett flöde, till exempel hur en avvikelse blir en rapport. Sedan tar jag bort handarbetet. Människor godkänner det som ska godkännas.', 'AI kan ta uppgifterna från mejl och hemsidor och skriva nyheten i rätt system. Varje steg sätts upp så att en person godkänner det innan det går vidare.'],
+      en: ['The chemical companies around Stenungsund must be able to trace everything. Shift reports, deviations and environmental reports are written every day, often in several systems.', 'I start by following one flow, such as how a deviation becomes a report. Then I remove the manual work. People approve what needs approving.',
+        'AI takes the routine steps over: short handovers, first drafts of deviation reports and answers from procedures with the source.'],
     },
     uses: {
       sv: ['En kort skiftöverlämning som nästa skift faktiskt läser.', 'Första utkast till avvikelse- och miljörapporter.', 'Svar ur era instruktioner och rutiner, med källa.'],
@@ -65,8 +66,9 @@ const defs: Record<CityId, CityDef> = {
       en: 'AI consultant in Ale. I help logistics and warehouse companies along the E45 let AI handle orders, delivery notices and problems now done by hand.',
     },
     local: {
-      sv: ['I Nödinge, Älvängen och Surte finns många företag inom logistik, lager och industri. Ordrar och fraktsedlar kommer via mejl, portaler och telefon. Sedan skriver någon in dem för hand.', 'Jag kopplar ihop det ni redan har: affärssystemet, transportörerna och inkorgen. En order ska bara skrivas in en gång, och ett problem ska nå rätt person direkt.'],
-      en: ['Nödinge, Älvängen and Surte have many logistics, warehouse and industrial companies. Orders and waybills arrive by email, portals and phone. Then someone types them in by hand.', 'I connect what you already have: the business system, the carriers and the inbox. An order should be typed in only once, and a problem should reach the right person at once.'],
+      sv: ['I Nödinge, Älvängen och Surte finns många företag inom logistik, lager och industri. Ordrar och fraktsedlar kommer via mejl, portaler och telefon. Sedan skriver någon in dem för hand.', 'Jag kopplar ihop det ni redan har: affärssystemet, transportörerna och inkorgen. En order ska bara skrivas in en gång, och ett problem ska nå rätt person direkt.', 'I Ale gör AI det många små ingripanden: när en avvikelse kommer i mejlen tar en assistent den vidare till systemet, och varningar skickas till ansvariga, så att problemen löser sig innan de blir stora.'],
+      en: ['Nödinge, Älvängen and Surte have many logistics, warehouse and industrial companies. Orders and waybills arrive by email, portals and phone. Then someone types them in by hand.', 'I connect what you already have: the business system, the carriers and the inbox. An order should be typed in only once, and a problem should reach the right person at once.',
+        'AI takes the routine steps over: it reads emails and PDFs into the business system, warns about changed deliveries and sorts problems so the right person sees them.'],
     },
     uses: {
       sv: ['Ordrar från mejl och PDF:er som hamnar i affärssystemet av sig själva.', 'Kunden får besked när leveransen ändras, utan att någon ringer.', 'Problem som sorteras, med ett förslag på vad ni ska göra.'],
@@ -95,8 +97,9 @@ const defs: Record<CityId, CityDef> = {
       en: 'AI consultant in Kungälv for growing companies that want AI in their product and daily work. I judge what’s worth doing, then build it.',
     },
     local: {
-      sv: ['Kungälv ligger strax norr om Göteborg. Här finns byråer, konsultbolag och företag med egna appar. Många har idéer om AI, men ingen i teamet har byggt det förut.', 'Där hjälper jag till. Jag väljer ut de AI-funktioner som är värda att bygga, ser till att de är säkra och lär ert team att ta över dem.'],
-      en: ['Kungälv lies just north of Gothenburg. It has agencies, consultancies and companies with their own apps. Many have ideas for AI, but nobody on the team has built it before.', 'That’s where I help. I pick the AI features worth building, make sure they are safe, and teach your team to take them over.'],
+      sv: ['Kungälv ligger strax norr om Göteborg. Här finns byråer, konsultbolag och företag med egna appar. Många har idéer om AI, men ingen i teamet har byggt det förut.', 'Där hjälper jag till. Jag väljer ut de AI-funktioner som är värda att bygga, ser till att de är säkra och lär ert team att ta över dem.', 'Sista steget gör det översiktligt: AI som sammanfattar dokument, svarar frågor och föreslår nästa steg, med så att teamet slipper läsa allt på nytt varje gång.'],
+      en: ['Kungälv lies just north of Gothenburg. It has agencies, consultancies and companies with their own apps. Many have ideas for AI, but nobody on the team has built it before.', 'That’s where I help. I pick the AI features worth building, make sure they are safe, and teach your team to take them over.',
+        'AI fits best in your product and day-to-day work, and I approve every change the team makes.'],
     },
     uses: {
       sv: ['AI i en app ni redan har, till exempel sök, sammanfattningar eller en assistent.', 'Offerter, tidrapporter och fakturaunderlag som sköter sig själva.', 'En ärlig bedömning av en idé innan ni lägger pengar på den.'],
@@ -125,8 +128,9 @@ const defs: Record<CityId, CityDef> = {
       en: 'AI consultant in Partille. I help service businesses east of Gothenburg let AI handle customer questions, bookings and admin that eat time today.',
     },
     local: {
-      sv: ['Här finns kliniker, redovisningsbyråer, mäklare och hantverkare. Samma frågor kommer in om och om igen, och bokningar tar tid från det riktiga jobbet.', 'AI hjälper oftast snabbast i kundtjänsten. En assistent svarar på vanliga frågor, bokar tider och lämnar över till en människa när det behövs.'],
-      en: ['There are clinics, accounting firms, estate agents and tradespeople here. The same questions come in again and again, and bookings take time from the real work.', 'AI often helps fastest in customer service. An assistant answers common questions, books appointments and hands over to a person when needed.'],
+      sv: ['Här finns kliniker, redovisningsbyråer, mäklare och hantverkare. Samma frågor kommer in om och om igen, och bokningar tar tid från det riktiga jobbet.', 'AI hjälper oftast snabbast i kundtjänsten. En assistent svarar på vanliga frågor, bokar tider och lämnar över till en människa när det behövs.', 'Sista steget är registreringen: AI sammanfattar samtalen i kort form, kopplar dem till kunden och gör dem sökbara i teamets arkiv.'],
+      en: ['There are clinics, accounting firms, estate agents and tradespeople here. The same questions come in again and again, and bookings take time from the real work.', 'AI often helps fastest in customer service. An assistant answers common questions, books appointments and hands over to a person when needed.',
+        'An assistant on your website and in email that replies with your own answers.'],
     },
     uses: {
       sv: ['En assistent på webben och i mejlen som svarar med era egna svar.', 'Bokningar och ombokningar direkt i er kalender.', 'Underlag till fakturor och bokföring, klart utan handarbete.'],
@@ -185,8 +189,9 @@ const defs: Record<CityId, CityDef> = {
       en: 'AI consultant in Kungsbacka. I help online shops let AI write product texts, answer customer questions and sort returns, with a person checking the work.',
     },
     local: {
-      sv: ['Kungsbacka har många små och medelstora företag, från webbutiker till byråer. Teamen är ofta små, och samma person sköter produkter, kunder och ekonomi.', 'Där handlar AI om att få tillbaka tid. Produkttexter skrivs på minuter, kundfrågor får svar direkt och returer kräver inga långa mejl.'],
-      en: ['Kungsbacka has many small and mid-sized companies, from online shops to agencies. Teams are often small, and one person handles products, customers and money.', 'There, AI is about getting time back. Product texts are written in minutes, customer questions get answers at once, and returns need no long emails.'],
+      sv: ['Kungsbacka har många små och medelstora företag, från webbutiker till byråer. Teamen är ofta små, och samma person sköter produkter, kunder och ekonomi.', 'Där handlar AI om att få tillbaka tid. Produkttexter skrivs på minuter, kundfrågor får svar direkt och returer kräver inga långa mejl.', 'Ett sista steg i AI: kundfrågor samlas, frånvarande svar skrivs och automatiserade påminnelser för returer läggs på.'],
+      en: ['Kungsbacka has many small and mid-sized companies, from online shops to agencies. Teams are often small, and one person handles products, customers and money.', 'There, AI is about getting time back. Product texts are written in minutes, customer questions get answers at once, and returns need no long emails.',
+        'Return reasons are summarized per product so buying and design see what to change.'],
     },
     uses: {
       sv: ['Produkttexter i er egen ton för hela sortimentet.', 'Direkta svar om leverans, storlekar och returer i chatten eller mejlen.', 'Returer och reklamationer som sorteras innan någon tittar på dem.'],
@@ -215,8 +220,9 @@ const defs: Record<CityId, CityDef> = {
       en: 'AI consultant in Borås for textile and online retail companies. AI fills in product info, translates, answers customers and sorts returns for your team.',
     },
     local: {
-      sv: ['Borås är en av Sveriges viktigaste orter för e-handel och lager. Handlarna här har stora sortiment, säljer i flera länder och skickar till hela Norden.', 'Med så många produkter blir produktinfon en flaskhals: storlekar, material och översättningar till varje land. AI kan fylla i, kontrollera och översätta. Någon i teamet godkänner.'],
-      en: ['Borås is one of Sweden’s key places for online retail and warehousing. Retailers here have large ranges, sell in several countries and ship across the Nordics.', 'With so many products, product info becomes a bottleneck: sizes, materials and translations for every country. AI can fill it in, check it and translate it. Someone on the team approves.'],
+      sv: ['Borås är en av Sveriges viktigaste orter för e-handel och lager. Handlarna här har stora sortiment, säljer i flera länder och skickar till hela Norden.', 'Med så många produkter blir produktinfon en flaskhals: storlekar, material och översättningar till varje land. AI kan fylla i, kontrollera och översätta. Någon i teamet godkänner.', 'Dessutom kan AI skriva produkttexterna i ”borås-ton” och medera uppgifter till dokumentation, så att nästa uppdatering går snabbare än tidigare.'],
+      en: ['Borås is one of Sweden’s key places for online retail and warehousing. Retailers here have large ranges, sell in several countries and ship across the Nordics.', 'With so many products, product info becomes a bottleneck: sizes, materials and translations for every country. AI can fill it in, check it and translate it. Someone on the team approves.',
+        'I approve every translation - AI drafts, people decide.'],
     },
     uses: {
       sv: ['Produktinfo som fylls i och kontrolleras för hela sortimentet.', 'Produkttexter och kundsvar översatta för de nordiska länderna, i rätt ton.', 'Varför kunder returnerar, sammanfattat per produkt, så att inköp och design ser vad som ska ändras.'],
@@ -245,8 +251,9 @@ const defs: Record<CityId, CityDef> = {
       en: 'AI consultant in Varberg for hotels, campsites and other tourist businesses on the Halland coast. AI answers guests, takes bookings and helps plan peak season.',
     },
     local: {
-      sv: ['Varberg och Hallandskusten lever mycket på besökare: hotell, restauranger, campingar och evenemang. Under högsäsong hinner få svara på alla frågor och bokningar.', 'Jag bygger det som tar toppen av trycket: en assistent som svarar gäster dygnet runt, bokningar som sköter sig själva och planering utifrån hur säsongen brukar bli.'],
-      en: ['Varberg and the Halland coast live largely on visitors: hotels, restaurants, campsites and events. In peak season few have time to answer every question and booking.', 'I build what eases the peak-season load: an assistant that answers guests around the clock, bookings that run themselves, and planning based on how the season usually goes.'],
+      sv: ['Varberg och Hallandskusten lever mycket på besökare: hotell, restauranger, campingar och evenemang. Under högsäsong hinner få svara på alla frågor och bokningar.', 'Jag bygger det som tar toppen av trycket: en assistent som svarar gäster dygnet runt, bokningar som sköter sig själva och planering utifrån hur säsongen brukar bli.', 'Slutsteget gör avtrycket mindre: AI sammanfattar kommande aktiviteter till nyhetsbrev och varnar när antalet gäster överskrider kapaciteten.'],
+      en: ['Varberg and the Halland coast live largely on visitors: hotels, restaurants, campsites and events. In peak season few have time to answer every question and booking.', 'I build what eases the peak-season load: an assistant that answers guests around the clock, bookings that run themselves, and planning based on how the season usually goes.',
+        'An assistant that answers guests about opening hours, prices and availability, bookings handled automatically, and staffing planned from earlier years’ bookings.'],
     },
     uses: {
       sv: ['En assistent som svarar gäster om öppettider, priser och lediga platser, på flera språk.', 'Bokningar, avbokningar och bekräftelser som sköts automatiskt.', 'Bemanning inför högsäsong, planerad utifrån tidigare års bokningar.'],

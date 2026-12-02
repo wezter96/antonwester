@@ -23,6 +23,7 @@ export const home: L10n<HomeContent> = {
     bio: [
       'Jag har programmerat i över tio år och byggt appar och webbtjänster i yrket sedan 2019. Jag är högskoleingenjör i datateknik från Chalmers. Jag har lett utvecklingsteam på weapp och hjälpt flera kunder i egen regi.',
       'I dag bygger jag AI-lösningar åt företag, från idé till färdig tjänst.',
+      'Jag arbetar för företag som vill ha AI i verksamhetens flöden: jag hittar var värdet ska samlas, bygger och testar lösningen, och lämnar över med dokumentation så teamet kan ta vid. I mina projekt använder jag verktyg i vardagen och mäter resultatet innan det släpptes för kunder.',
     ],
     experience: [
       { years: '2024–', role: 'AI-konsult och utvecklare', org: 'Anton Wester AB' },
@@ -76,6 +77,7 @@ export const home: L10n<HomeContent> = {
     bio: [
       'I’ve been programming for more than ten years and building apps and web services professionally since 2019. I studied computer engineering at Chalmers. I’ve led development teams at weapp and helped several clients through my own company.',
       'Today I build AI solutions for companies, from idea to a finished service.',
+      'I work with companies that want AI in the business flows, from idea to a finished service: I find where the value belongs, build and test, and hand over with documentation so the team can take it from there. I use everyday tools in my projects and measure the result before it reaches customers.',
     ],
     experience: [
       { years: '2024–', role: 'AI consultant and developer', org: 'Anton Wester AB' },
