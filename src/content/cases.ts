@@ -499,7 +499,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
       h1: 'WebNu: websites from a software factory',
       seo: {
         title: 'WebNu: websites for small businesses | Anton Wester',
-        description: 'WebNu builds websites for small businesses, and you see the site before you pay. Built by Anton Wester in his own software factory, where AI agents write the code.',
+        description: 'WebNu builds websites for small businesses, and you see the site before you pay. Built by Anton Wester in his own software factory.',
       },
       url: 'https://webnu.se',
       privateLabel: null,
