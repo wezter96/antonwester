@@ -21,6 +21,12 @@ export function readSubmission(form) {
   return { fields, spam: String(form.get('_honey') ?? '') !== '' };
 }
 
+/** True when `email` is on the comma-separated `blocked` list (BLOCKED_SENDERS in wrangler.jsonc), case ignored. */
+export function isBlocked(email, blocked = '') {
+  const address = email.trim().toLowerCase();
+  return blocked.split(',').some((entry) => entry.trim().toLowerCase() === address);
+}
+
 /** UTF-8 to base64, without Buffer (the Worker runs without nodejs_compat). */
 function base64(text) {
   let binary = '';

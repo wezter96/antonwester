@@ -27,7 +27,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           'Du fyller i namn, e-postadress, företag (valfritt) och ett meddelande om vad samtalet gäller. Uppgifterna skickas till mig som e-post.',
           'Bokningen läggs i min Google Kalender. Din e-postadress går dit som gäst, så att Google kan skicka inbjudan med Meet-länk. Ditt namn, ditt företag och ditt meddelande står inte i kalenderinbjudan.',
           'Sidan läser min kalender bara för att se vilka tider som är lediga, för att skapa mötet och för att räkna bokningar som gjorts härifrån. Sidan sparar inget annat kalenderinnehåll.',
-          'Bokningsformuläret skyddas av Cloudflare Turnstile. Din IP-adress används för att begränsa hur många försök som får göras och skickas till Turnstile för kontrollen.',
+          'Bokningsformuläret och kontaktformuläret skyddas av Cloudflare Turnstile. Din IP-adress används för att begränsa hur många försök som får göras och skickas till Turnstile för kontrollen.',
         ],
       },
       {
@@ -73,7 +73,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           'You enter your name, email address, company (optional) and a message about what the call is for. The details are emailed to me.',
           'The booking goes into my Google Calendar. Your email address goes there as a guest, so Google can send the invite with a Meet link. Your name, company and message are not in the calendar invite.',
           'The site reads my calendar only to see which times are free, to create the meeting, and to count bookings made from here. The site stores no other calendar content.',
-          'The booking form is protected by Cloudflare Turnstile. Your IP address is used to limit how many attempts are allowed, and it is sent to Turnstile for the check.',
+          'The booking form and the contact form are protected by Cloudflare Turnstile. Your IP address is used to limit how many attempts are allowed, and it is sent to Turnstile for the check.',
         ],
       },
       {

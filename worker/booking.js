@@ -57,31 +57,8 @@ export async function book(request, env, send) {
   // the owner as attendee would book Anton with himself
   if ([env.OWNER_EMAIL, env.MAIL_TO].some((owner) => owner && owner.toLowerCase() === email)) return answer('invalid', 400);
 
-  if (!env.TURNSTILE_SECRET) {
-    console.error('TURNSTILE_SECRET is not set');
-    return answer('unavailable', 502);
-  }
-  try {
-    const check = await fetch(TURNSTILE, {
-      method: 'POST',
-      body: new URLSearchParams({
-        secret: env.TURNSTILE_SECRET,
-        response: String(form.get('cf-turnstile-response') ?? ''),
-        remoteip: ip(request),
-      }),
-    });
-    if (!check.ok) throw new Error(`turnstile failed: ${check.status}`);
-    const verdict = await check.json();
-    const codes = verdict['error-codes'] ?? [];
-    if (codes.includes('invalid-input-secret') || codes.includes('missing-input-secret')) {
-      console.error('TURNSTILE_SECRET is wrong or missing, siteverify refused it');
-      return answer('unavailable', 502);
-    }
-    if (!verdict.success) return answer('invalid', 400);
-  } catch (error) {
-    unavailable(error);
-    return answer('unavailable', 502);
-  }
+  const human = await checkTurnstile(request, env, form);
+  if (human !== 'ok') return answer(human, human === 'invalid' ? 400 : 502);
 
   const start = String(form.get('start') ?? '');
   const now = new Date();
@@ -111,4 +88,33 @@ export async function book(request, env, send) {
     console.error('booking mail failed', error);
   }
   return answer('booked', 200);
+}
+
+/** Cloudflare Turnstile's server check of the form's token: 'ok', 'invalid' (the visitor failed) or 'unavailable' (our side). */
+export async function checkTurnstile(request, env, form) {
+  if (!env.TURNSTILE_SECRET) {
+    console.error('TURNSTILE_SECRET is not set');
+    return 'unavailable';
+  }
+  try {
+    const check = await fetch(TURNSTILE, {
+      method: 'POST',
+      body: new URLSearchParams({
+        secret: env.TURNSTILE_SECRET,
+        response: String(form.get('cf-turnstile-response') ?? ''),
+        remoteip: ip(request),
+      }),
+    });
+    if (!check.ok) throw new Error(`turnstile failed: ${check.status}`);
+    const verdict = await check.json();
+    const codes = verdict['error-codes'] ?? [];
+    if (codes.includes('invalid-input-secret') || codes.includes('missing-input-secret')) {
+      console.error('TURNSTILE_SECRET is wrong or missing, siteverify refused it');
+      return 'unavailable';
+    }
+    return verdict.success ? 'ok' : 'invalid';
+  } catch (error) {
+    unavailable(error);
+    return 'unavailable';
+  }
 }

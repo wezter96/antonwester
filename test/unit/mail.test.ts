@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMessage, readSubmission } from '../../worker/mail.js';
+import { buildMessage, isBlocked, readSubmission } from '../../worker/mail.js';
 
 const form = (fields: Record<string, string>) => {
   const f = new FormData();
@@ -25,6 +25,14 @@ describe('contact mail', () => {
 
   it('flags a filled honeypot as spam', () => {
     expect(readSubmission(form({ ...valid, _honey: 'bot' })).spam).toBe(true);
+  });
+
+  it('matches blocked senders by whole address, case ignored', () => {
+    const list = 'spam@gmail.com, other@gmail.com';
+    expect(isBlocked('Spam@Gmail.com', list)).toBe(true);
+    expect(isBlocked('other@gmail.com', list)).toBe(true);
+    expect(isBlocked('notspam@gmail.com', list)).toBe(false);
+    expect(isBlocked('asa@example.se')).toBe(false);
   });
 
   it('builds a UTF-8 message with Reply-To set to the sender', () => {

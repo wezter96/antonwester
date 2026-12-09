@@ -1,3 +1,5 @@
+const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
 for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact]')) {
   const status = form.querySelector<HTMLElement>('[data-form-status]');
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -9,6 +11,21 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact
     status.textContent = text;
     status.dataset.state = state;
   };
+
+  // the check loads on the first touch of the form, not with the page
+  const box = form.querySelector<HTMLElement>('[data-turnstile]');
+  let widget: string | undefined;
+  form.addEventListener('focusin', () => {
+    if (!box || document.querySelector(`script[src="${TURNSTILE}"]`)) return;
+    const script = document.createElement('script');
+    script.src = TURNSTILE;
+    script.onload = () => {
+      widget = window.turnstile?.render(box, {
+        sitekey: box.dataset.sitekey, language: box.dataset.locale, theme: document.documentElement.dataset.theme ?? 'auto',
+      });
+    };
+    document.head.append(script);
+  }, { once: true });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -27,6 +44,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact
       say(error, 'error');
     } finally {
       if (button) { button.disabled = false; button.textContent = submit; }
+      // a token is good for one post
+      if (widget) window.turnstile?.reset(widget);
     }
   });
 }

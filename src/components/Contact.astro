@@ -41,6 +41,7 @@ const c = t.contact;
       </select>
     </label>
     <label class="full">{c.fields.message}<textarea name="message" rows="6" placeholder={c.placeholders.message} required></textarea></label>
+    <div class="full" data-turnstile data-sitekey={site.turnstileSiteKey} data-locale={locale}></div>
     <div class="submit">
       <button class="btn" type="submit">{c.submit}</button>
       <p class="status" data-form-status aria-live="polite"></p>
