@@ -1,4 +1,4 @@
-import type { Locale, ServiceId } from './routes';
+import type { ServiceId } from './routes';
 import type { L10n, ServiceContent } from './types';
 
 export const services: Record<ServiceId, L10n<ServiceContent>> = {
@@ -1003,5 +1003,3 @@ export const services: Record<ServiceId, L10n<ServiceContent>> = {
     },
   },
 };
-
-export const getService = (id: ServiceId, locale: Locale): ServiceContent => services[id][locale];

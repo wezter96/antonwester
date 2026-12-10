@@ -31,7 +31,7 @@ export type PageRef =
 
 export type SlugPage = Extract<PageRef, { kind: 'service' | 'city' }>;
 
-export const SERVICE_SLUGS: Record<ServiceId, Record<Locale, string>> = {
+const SERVICE_SLUGS: Record<ServiceId, Record<Locale, string>> = {
   assessment: { sv: 'ai-kartlaggning', en: 'ai-assessment' },
   development: { sv: 'ai-utveckling', en: 'ai-development' },
   agents: { sv: 'ai-agenter', en: 'ai-agents' },
@@ -126,7 +126,7 @@ export function astroRedirects(): Record<string, string> {
   return Object.fromEntries(Object.entries(LEGACY_REDIRECTS).map(([from, to]) => [from.replace(/\/$/, ''), to]));
 }
 
-export function pageKey(page: PageRef): string {
+function pageKey(page: PageRef): string {
   return 'id' in page ? `${page.kind}-${page.id}` : page.kind;
 }
 

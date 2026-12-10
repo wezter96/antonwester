@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    // Local OAuth helper. It needs Google client secrets and writes a Wrangler secret, so it is not an npm script.
+    "scripts/google-token.ts"
+  ],
+  "ignoreDependencies": [
+    // `effect-tsgo tsrs` discovers this package's binary and typechecks against that pinned build.
+    "tsrs",
+    // Plugin id in tsconfig, provided by the effect-tsgo patched compiler, not a separate npm package.
+    "@effect/language-service"
+  ]
+}

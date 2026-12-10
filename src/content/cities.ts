@@ -304,5 +304,3 @@ function build(id: CityId, l: Locale): CityContent {
 export const cities = Object.fromEntries(
   (Object.keys(defs) as CityId[]).map((id) => [id, { sv: build(id, 'sv'), en: build(id, 'en') }]),
 ) as Record<CityId, L10n<CityContent>>;
-
-export const getCity = (id: CityId, locale: Locale): CityContent => cities[id][locale];
