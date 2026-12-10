@@ -88,6 +88,40 @@ describe('book', () => {
     expect(writes()).toHaveLength(0);
   });
 
+  it('400 when the body is not a form, and the answer is not stored', async () => {
+    setup();
+    const req = new Request('https://antonwester.se/api/booking', {
+      method: 'POST',
+      headers: { Origin: 'https://antonwester.se', 'Content-Type': 'application/json' },
+      body: '{',
+    });
+    const res = await book(req, env(), send);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ result: 'invalid' });
+    expect(calls).toHaveLength(0);
+  });
+
+  it('limits and checks Turnstile with the connecting IP, or unknown', async () => {
+    setup();
+    let key = '';
+    const limited = {
+      ...env(),
+      BOOK_LIMIT: { limit: async ({ key: k }: { key: string }) => { key = k; return { success: false }; } },
+    };
+    expect(await run(post({}, { 'CF-Connecting-IP': '203.0.113.7' }), limited as never)).toEqual({ status: 429, result: 'limited' });
+    expect(key).toBe('203.0.113.7');
+    expect(calls).toHaveLength(0);
+    expect(await run(post(), limited as never)).toEqual({ status: 429, result: 'limited' });
+    expect(key).toBe('unknown');
+
+    setup();
+    const res = await book(post({}, { 'CF-Connecting-IP': '203.0.113.8' }), env(), send);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    const turn = calls.find((c) => c.url.includes('turnstile'));
+    expect(new URLSearchParams(turn?.init?.body as string).get('remoteip')).toBe('203.0.113.8');
+  });
+
   it('honeypot answers booked and writes nothing', async () => {
     setup();
     expect(await run(post({ _honey: 'x' }))).toEqual({ status: 200, result: 'booked' });
@@ -114,6 +148,7 @@ describe('book', () => {
     ['with an offset', '2026-11-04T09:00:00.000+01:00'],
     ['not a date', 'banana'],
     ['too soon', '2026-11-03T08:00:00.000Z'],
+    ['too far', '2026-12-02T08:00:00.000Z'],
   ])('forged start (%s) gives 400 and no write', async (_n, start) => {
     setup();
     expect(await run(post({ start }))).toEqual({ status: 400, result: 'invalid' });
@@ -178,6 +213,13 @@ describe('fix round 1', () => {
     expect(await run(post({ email: 'ANTON@example.se' }), e as never)).toEqual({ status: 400, result: 'invalid' });
   });
 
+  it('does not block a visitor when both owner addresses are unset', async () => {
+    setup();
+    const e = { ...env(), OWNER_EMAIL: undefined, MAIL_TO: undefined };
+    expect(await run(post(), e as never)).toEqual({ status: 200, result: 'booked' });
+    expect(writes()).toHaveLength(1);
+  });
+
   it('siteverify non-2xx gives unavailable and is logged', async () => {
     setup({ siteverify: json({}, 500) });
     expect(await run(post())).toEqual({ status: 502, result: 'unavailable' });
@@ -224,10 +266,28 @@ describe('slots', () => {
 
   it('past and far weeks give an empty list without calling Google', async () => {
     setup();
-    for (const week of ['2026-10-19', '2026-12-14']) {
+    for (const week of ['2026-10-19', '2026-10-26', '2026-12-14']) {
       expect(await (await get(`?week=${week}`)).json()).toEqual({ slots: [] });
     }
     expect(calls).toHaveLength(0);
+  });
+
+  it('asks Google for the Monday 35 days out, and skips a week that ended at this instant', async () => {
+    vi.setSystemTime(new Date('2026-11-02T00:00:00.000Z'));
+    setup();
+    expect((await get('?week=2026-12-07')).status).toBe(200);
+    expect(calls.some((c) => c.url.includes('freeBusy'))).toBe(true);
+    calls.length = 0;
+    expect(await (await get('?week=2026-10-26')).json()).toEqual({ slots: [] });
+    expect(calls).toHaveLength(0);
+  });
+
+  it('does not store an error', async () => {
+    setup();
+    expect((await get('?week=garbage')).headers.get('Cache-Control')).toBe('no-store');
+    expect((await get('?week=2026-11-02', env(true))).headers.get('Cache-Control')).toBe('no-store');
+    setup({ google: 'down' });
+    expect((await get('?week=2026-11-02')).headers.get('Cache-Control')).toBe('no-store');
   });
 
   it('429 when limited', async () => {

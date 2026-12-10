@@ -82,6 +82,16 @@ describe('isBookable / isFree / isMonday', () => {
     expect(isMonday('2026-11-02')).toBe(true);
     expect(isMonday('2026-11-03')).toBe(false);
     expect(isMonday('2026-13-01')).toBe(false);
+    expect(isMonday('2026-02-31')).toBe(false);
+    expect(isMonday('2026-11-02T00:00:00.000Z')).toBe(false);
     expect(isMonday('x')).toBe(false);
+  });
+
+  it('keeps a slot exactly one day ahead and exactly 28 days ahead', () => {
+    const at = iso('2026-10-20T08:00:00.000Z');
+    expect(isBookable('2026-10-21T07:30:00.000Z', at)).toBe(false);
+    expect(isBookable('2026-10-21T08:00:00.000Z', at)).toBe(true);
+    expect(isBookable('2026-11-17T08:00:00.000Z', at)).toBe(true);
+    expect(isBookable('2026-11-17T08:30:00.000Z', at)).toBe(false);
   });
 });

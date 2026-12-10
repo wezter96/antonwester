@@ -31,8 +31,20 @@ describe('accessToken', () => {
 
   it('logs a clear error on invalid_grant, without the token', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: 'invalid_grant' }, 400)));
-    await expect(accessToken(env)).rejects.toThrow('400');
+    await expect(accessToken(env)).rejects.toThrow(/^google token failed: 400$/);
     expect(console.error).toHaveBeenCalledWith('google refresh token is dead');
+  });
+
+  it('throws only the status when the token body is not JSON', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('nope', { status: 503 })));
+    await expect(accessToken(env)).rejects.toThrow(/^google token failed: 503$/);
+    expect(console.error).not.toHaveBeenCalled();
+  });
+
+  it('does not treat every token error as a dead refresh token', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: 'invalid_client', error_description: 'secret' }, 401)));
+    await expect(accessToken(env)).rejects.toThrow(/^google token failed: 401$/);
+    expect(console.error).not.toHaveBeenCalled();
   });
 });
 
@@ -84,6 +96,11 @@ describe('siteBookings', () => {
     expect(url.searchParams.get('maxResults')).toBe('50');
     expect(url.searchParams.get('timeMin')).toBe('2026-11-01T00:00:00Z');
   });
+
+  it('returns an empty list when the calendar sends no items', async () => {
+    stub(json({}));
+    expect(await siteBookings(env, '2026-11-01T00:00:00Z')).toEqual([]);
+  });
 });
 
 describe('createBooking', () => {
@@ -108,6 +125,14 @@ describe('createBooking', () => {
     const f = stub(json({}));
     await createBooking(env, { start: '2026-11-02T08:00:00.000Z', email: 'a@b.se', locale: 'sv' });
     expect(JSON.parse(f.mock.calls[1][1].body).summary).toMatch(/samtal/i);
+  });
+
+  it('uses the English text when the locale is unknown', async () => {
+    const f = stub(json({}));
+    await createBooking(env, { start: '2026-11-02T08:00:00.000Z', email: 'a@b.se', locale: 'fr' });
+    const body = JSON.parse(f.mock.calls[1][1].body);
+    expect(body.summary).toBe('Call with Anton Wester');
+    expect(body.description).toContain('Booked via antonwester.se');
   });
 
   it('throws on a 500 with the status', async () => {
