@@ -1,4 +1,4 @@
-import type { CaseId, Locale } from './routes';
+import type { CaseId } from './routes';
 import type { CaseContent, L10n } from './types';
 
 export const cases: Record<CaseId, L10n<CaseContent>> = {
@@ -999,5 +999,3 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
     },
   },
 };
-
-export const getCase = (id: CaseId, locale: Locale): CaseContent => cases[id][locale];

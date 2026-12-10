@@ -14,7 +14,7 @@ const STOPWORDS = new Set([
 const fold = (s: string) => s.toLowerCase().replaceAll('å', 'a').replaceAll('ä', 'a').replaceAll('ö', 'o').replaceAll('é', 'e').replaceAll('ü', 'u');
 const FOLDED = new Set([...STOPWORDS].map(fold));
 
-export const tokenize = (input: string): string[] =>
+const tokenize = (input: string): string[] =>
   fold(input).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 1 && !FOLDED.has(w));
 
 /** Two words match when they are equal or share a stem of four letters or more. */
