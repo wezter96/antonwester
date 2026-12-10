@@ -9,6 +9,7 @@
     "astro": "astro",
     "typecheck": "astro sync && effect-tsgo tsrs --noEmit",
     "test": "vitest run test/unit",
+    "smoke": "vitest run test/smoke",
     "shots": "tsx scripts/shots.ts",
     "og": "tsx scripts/og.ts",
     "qa": "tsx scripts/qa.ts",
