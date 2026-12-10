@@ -8,7 +8,7 @@ import { services } from '../src/content/services';
 import { site } from '../src/content/site';
 import { isSmallTalk, matchQuestion } from '../src/lib/chat-match';
 
-export const WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const MAX_ANSWER = 900;
 
 /** Strips control characters and caps the length of what a visitor typed. */

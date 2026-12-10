@@ -1,12 +1,12 @@
 import type { CaseId, CityId, GuideId, Locale, ServiceId } from './routes';
 
 export type L10n<T> = Record<Locale, T>;
-export interface Seo { title: string; description: string }
+interface Seo { title: string; description: string }
 export interface Faq { q: string; a: string }
-export interface Fact { value: string; label: string }
-export interface Section { heading: string; paragraphs: string[]; list?: string[] }
-export interface GuideCode { title?: string; language: string; code: string }
-export interface GuideSection {
+interface Fact { value: string; label: string }
+interface Section { heading: string; paragraphs: string[]; list?: string[] }
+interface GuideCode { title?: string; language: string; code: string }
+interface GuideSection {
   heading: string;
   paragraphs: string[];
   list?: string[];
@@ -48,7 +48,7 @@ export interface GuideUi {
   code: string;
 }
 export type Mode = 'you' | 'agent';
-export interface ScanStep { label: string; mode: Mode; share: number }
+interface ScanStep { label: string; mode: Mode; share: number }
 export interface ScanFunction { id: string; name: string; steps: ScanStep[] }
 
 export interface ServiceContent {
@@ -112,8 +112,8 @@ export type Client =
   | { id: string; name: string; kind: 'symbol-text'; file: string; text: string }
   | { id: string; name: string; kind: 'text'; text: string; dot: boolean };
 
-export interface Stage { word: string; lead: string; body: string; service: ServiceId; linkLabel: string; more?: Array<{ service: ServiceId; label: string }> }
-export interface ExperienceRow { years: string; role: string; org: string }
+interface Stage { word: string; lead: string; body: string; service: ServiceId; linkLabel: string; more?: Array<{ service: ServiceId; label: string }> }
+interface ExperienceRow { years: string; role: string; org: string }
 
 export interface HomeContent {
   seo: Seo;
