@@ -47,16 +47,19 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Test & build (parallel)
+      - name: Test, smoke & build (parallel)
         shell: bash
         run: |
           set -euo pipefail
           npm test &
           pid_test=$!
+          npm run smoke &
+          pid_smoke=$!
           npm run build &
           pid_build=$!
 
           rc=0
           wait "$pid_test" || rc=$?
+          wait "$pid_smoke" || rc=$?
           wait "$pid_build" || rc=$?
           exit "$rc"
