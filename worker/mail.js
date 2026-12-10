@@ -5,25 +5,38 @@ export const ORIGIN = 'https://antonwester.se';
 
 const LIMITS = { name: 200, email: 254, company: 200, inquiry: 200, estimate: 4000, message: 5000 };
 const LABELS = { name: 'Namn', email: 'E-post', company: 'Företag', inquiry: 'Gäller', estimate: 'Uppskattning', message: 'Meddelande' };
+const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+// \s does not cover NUL and the other non-space controls, which must not reach Reply-To
+const CONTROLS = /[\u0000-\u001F\u007F]/;
 
 /** @param {FormData} form */
 export function readSubmission(form) {
+  // present on errors too, so the contact handler can answer a bot before describing what failed
+  const spam = String(form.get('_honey') ?? '') !== '';
   /** @type {Record<string, string>} */
   const fields = {};
   for (const key of Object.keys(LIMITS)) {
-    const value = String(form.get(key) ?? '').trim();
-    if (value.length > LIMITS[key]) return { error: `${key} is too long` };
+    const raw = form.get(key);
+    // a file input is not a field; String(file) is "[object File]" and would pass the checks
+    const value = typeof raw === 'string' ? raw.trim() : '';
+    if (value.length > LIMITS[key]) return { error: `${key} is too long`, spam };
     fields[key] = value;
   }
-  if (!fields.name || !fields.message) return { error: 'name and message are required' };
-  // the address goes into Reply-To, so a line break would let a sender add headers
-  if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(fields.email)) return { error: 'email is not valid' };
-  return { fields, spam: String(form.get('_honey') ?? '') !== '' };
+  if (!fields.name || !fields.message) return { error: 'name and message are required', spam };
+  // the address goes into Reply-To, so a line break or a control character would let a sender add headers
+  if (CONTROLS.test(fields.email) || !EMAIL.test(fields.email)) return { error: 'email is not valid', spam };
+  return { fields, spam };
 }
 
-/** True when `email` is on the comma-separated `blocked` list (BLOCKED_SENDERS in wrangler.jsonc), case ignored. */
+/**
+ * True when `email` is on the comma-separated `blocked` list (BLOCKED_SENDERS in wrangler.jsonc), case ignored.
+ * @param {unknown} [blocked]
+ */
 export function isBlocked(email, blocked = '') {
-  const address = email.trim().toLowerCase();
+  // a missing list must not throw, and a blank entry from a trailing comma must not match a blank address
+  if (typeof blocked !== 'string') return false;
+  const address = String(email ?? '').trim().toLowerCase();
+  if (!address) return false;
   return blocked.split(',').some((entry) => entry.trim().toLowerCase() === address);
 }
 

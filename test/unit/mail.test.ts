@@ -17,22 +17,39 @@ describe('contact mail', () => {
   });
 
   it('rejects a missing message, a bad address and a header injection', () => {
-    expect(readSubmission(form({ ...valid, message: ' ' })).error).toBeDefined();
+    const missing = readSubmission(form({ ...valid, message: ' ' }));
+    expect(missing.error).toBeDefined();
+    expect(missing.spam).toBe(false);
     expect(readSubmission(form({ ...valid, email: 'nope' })).error).toBeDefined();
     expect(readSubmission(form({ ...valid, email: 'a@b.se\r\nBcc: x@y.se' })).error).toBeDefined();
+    expect(readSubmission(form({ ...valid, email: 'a@b.se\0' })).error).toBe('email is not valid');
     expect(readSubmission(form({ ...valid, message: 'x'.repeat(5001) })).error).toBeDefined();
   });
 
-  it('flags a filled honeypot as spam', () => {
+  it('rejects a file input', () => {
+    const f = form(valid);
+    f.set('message', new File(['hej'], 'a.txt'));
+    expect(readSubmission(f).error).toBe('name and message are required');
+  });
+
+  it('flags a filled honeypot as spam, including when the other fields fail', () => {
     expect(readSubmission(form({ ...valid, _honey: 'bot' })).spam).toBe(true);
+    const broken = readSubmission(form({ ...valid, email: 'nope', _honey: 'bot' }));
+    expect(broken.error).toBeDefined();
+    expect(broken.spam).toBe(true);
   });
 
   it('matches blocked senders by whole address, case ignored', () => {
     const list = 'spam@gmail.com, other@gmail.com';
     expect(isBlocked('Spam@Gmail.com', list)).toBe(true);
-    expect(isBlocked('other@gmail.com', list)).toBe(true);
+    expect(isBlocked(' other@gmail.com ', list)).toBe(true);
     expect(isBlocked('notspam@gmail.com', list)).toBe(false);
+    expect(isBlocked('spam+x@gmail.com', list)).toBe(false);
     expect(isBlocked('asa@example.se')).toBe(false);
+    expect(isBlocked('spam@gmail.com', 'spam@gmail.com,')).toBe(true);
+    expect(isBlocked('', '')).toBe(false);
+    expect(isBlocked('', 'spam@gmail.com,')).toBe(false);
+    expect(isBlocked('spam@gmail.com', null)).toBe(false);
   });
 
   it('builds a UTF-8 message with Reply-To set to the sender', () => {
