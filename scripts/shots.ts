@@ -37,7 +37,7 @@ const targets: { id: string; url: string; wait: number; storage?: Record<string,
 // `npm run shots -- wez` retakes only the named ones
 const only = process.argv.slice(2);
 const browser = await chromium.launch({ channel: 'chrome' });
-for (const t of targets.filter((t) => only.length === 0 || only.includes(t.id))) {
+for (const t of targets.filter((target) => only.length === 0 || only.includes(target.id))) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
   if (t.storage) {
     await page.addInitScript((entries) => {

@@ -6,19 +6,25 @@ export const ORIGIN = 'https://antonwester.se';
 const LIMITS = { name: 200, email: 254, company: 200, inquiry: 200, estimate: 4000, message: 5000 };
 const LABELS = { name: 'Namn', email: 'E-post', company: 'Företag', inquiry: 'Gäller', estimate: 'Uppskattning', message: 'Meddelande' };
 
+/** A file input is not a name or a message. */
+function fieldText(form, key) {
+  const value = form.get(key);
+  return typeof value === 'string' ? value : '';
+}
+
 /** @param {FormData} form */
 export function readSubmission(form) {
   /** @type {Record<string, string>} */
   const fields = {};
   for (const key of Object.keys(LIMITS)) {
-    const value = String(form.get(key) ?? '').trim();
+    const value = fieldText(form, key).trim();
     if (value.length > LIMITS[key]) return { error: `${key} is too long` };
     fields[key] = value;
   }
   if (!fields.name || !fields.message) return { error: 'name and message are required' };
   // the address goes into Reply-To, so a line break would let a sender add headers
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(fields.email)) return { error: 'email is not valid' };
-  return { fields, spam: String(form.get('_honey') ?? '') !== '' };
+  return { fields, spam: fieldText(form, '_honey') !== '' };
 }
 
 /** True when `email` is on the comma-separated `blocked` list (BLOCKED_SENDERS in wrangler.jsonc), case ignored. */

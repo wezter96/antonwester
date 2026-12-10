@@ -40,7 +40,8 @@ describe('chat worker', () => {
   });
   it('falls through a failing provider, then to Workers AI, then to null', async () => {
     const env = { GROQ_API_KEY: 'g', AI_GATEWAY_API_KEY: 'v' };
-    const seq = async (url: RequestInfo | URL) => (String(url).includes('groq') ? new Response('', { status: 429 }) : ok('**Svar**'));
+    const address = (url: RequestInfo | URL): string => (typeof url === 'string' ? url : url instanceof URL ? url.href : url.url);
+    const seq = async (url: RequestInfo | URL) => (address(url).includes('groq') ? new Response('', { status: 429 }) : ok('**Svar**'));
     expect(await complete(env, msgs, { fetchImpl: seq })).toEqual({ text: 'Svar', provider: 'vercel' });
     const down = async () => { throw new Error('down'); };
     expect(await complete({ ...env, AI: { run: async () => ({ response: 'Från CF' }) } }, msgs, { fetchImpl: down })).toEqual({ text: 'Från CF', provider: 'workers-ai' });

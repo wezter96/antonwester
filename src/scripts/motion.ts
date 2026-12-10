@@ -5,7 +5,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (root.classList.contains('pre')) {
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).then(() => {
+  void Promise.race([fonts, new Promise((r) => { setTimeout(r, 1200); })]).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       root.classList.remove('pre');
       setTimeout(() => root.classList.add('intro-done'), 1900);

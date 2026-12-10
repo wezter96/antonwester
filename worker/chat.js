@@ -14,6 +14,7 @@ const MAX_ANSWER = 900;
 /** Strips control characters and caps the length of what a visitor typed. */
 export function sanitize(input, max = 600) {
   if (typeof input !== 'string') return '';
+  // oxlint-disable-next-line no-control-regex -- the range is the control characters this strips
   return input.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 

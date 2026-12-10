@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import * as fontkit from 'fontkit';
+import { openSync, type Font } from 'fontkit';
 
 // Build-time only. Vitest and astro build both run from the repo root.
 const FONT_FILE = resolve(process.cwd(), 'src/lib/fonts/Archivo-wdth-wght.ttf');
@@ -7,8 +7,8 @@ const FONT_FILE = resolve(process.cwd(), 'src/lib/fonts/Archivo-wdth-wght.ttf');
 export interface Setting { wdth: number; wght: number; tracking: number }
 export const MONUMENT: Setting = { wdth: 100, wght: 800, tracking: -0.02 };
 
-let font: fontkit.Font | null = null;
-const load = (): fontkit.Font => (font ??= fontkit.openSync(FONT_FILE));
+let font: Font | null = null;
+const load = (): Font => (font ??= openSync(FONT_FILE));
 
 /** Advance width of `text` in em, uppercased like the monument CSS. */
 export function widthEm(text: string, s: Setting = MONUMENT): number {

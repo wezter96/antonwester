@@ -19,33 +19,35 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact
     if (!box || document.querySelector(`script[src="${TURNSTILE}"]`)) return;
     const script = document.createElement('script');
     script.src = TURNSTILE;
-    script.onload = () => {
+    script.addEventListener('load', () => {
       widget = window.turnstile?.render(box, {
         sitekey: box.dataset.sitekey, language: box.dataset.locale, theme: document.documentElement.dataset.theme ?? 'auto',
       });
-    };
+    });
     document.head.append(script);
   }, { once: true });
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    say(sending, 'sending');
-    if (button) { button.disabled = true; button.textContent = sending; }
-    try {
-      const response = await fetch(ajax, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      const result = (await response.json()) as { success?: string | boolean };
-      if (!response.ok || String(result.success) === 'false') throw new Error('Contact request failed.');
-      form.reset();
-      const estimate = form.querySelector<HTMLInputElement>('input[name=estimate]');
-      if (estimate) estimate.value = '';
-      say(success, 'success');
-    } catch (err) {
-      console.error('Contact form submission failed.', err);
-      say(error, 'error');
-    } finally {
-      if (button) { button.disabled = false; button.textContent = submit; }
-      // a token is good for one post
-      if (widget) window.turnstile?.reset(widget);
-    }
+  form.addEventListener('submit', (event) => {
+    void (async () => {
+      event.preventDefault();
+      say(sending, 'sending');
+      if (button) { button.disabled = true; button.textContent = sending; }
+      try {
+        const response = await fetch(ajax, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const result = (await response.json()) as { success?: string | boolean };
+        if (!response.ok || String(result.success) === 'false') throw new Error('Contact request failed.');
+        form.reset();
+        const estimate = form.querySelector<HTMLInputElement>('input[name=estimate]');
+        if (estimate) estimate.value = '';
+        say(success, 'success');
+      } catch (err) {
+        console.error('Contact form submission failed.', err);
+        say(error, 'error');
+      } finally {
+        if (button) { button.disabled = false; button.textContent = submit; }
+        // a token is good for one post
+        if (widget) window.turnstile?.reset(widget);
+      }
+    })();
   });
 }

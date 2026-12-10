@@ -44,29 +44,31 @@ const store = (token: string) =>
     p.stdin.end(token);
   });
 
-const server = createServer(async (req, res) => {
-  const url = new URL(req.url ?? '/', redirect);
-  if (url.pathname !== '/') {
-    res.writeHead(404).end();
-    return;
-  }
-  const reply = (msg: string) => res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }).end(msg);
-  try {
-    if (url.searchParams.get('state') !== state) throw new Error('State mismatch.');
-    const err = url.searchParams.get('error');
-    if (err) throw new Error(`Google returned an error: ${err}`);
-    const code = url.searchParams.get('code');
-    if (!code) throw new Error('No code in the callback.');
-    await store(await exchange(code));
-    console.log('Done');
-    reply('Done. You can close this tab.');
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    console.error(`Failed: ${msg}`);
-    process.exitCode = 1;
-    reply(`Failed: ${msg}`);
-  }
-  server.close();
+const server = createServer((req, res) => {
+  void (async () => {
+    const url = new URL(req.url ?? '/', redirect);
+    if (url.pathname !== '/') {
+      res.writeHead(404).end();
+      return;
+    }
+    const reply = (msg: string) => res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }).end(msg);
+    try {
+      if (url.searchParams.get('state') !== state) throw new Error('State mismatch.');
+      const err = url.searchParams.get('error');
+      if (err) throw new Error(`Google returned an error: ${err}`);
+      const code = url.searchParams.get('code');
+      if (!code) throw new Error('No code in the callback.');
+      await store(await exchange(code));
+      console.log('Done');
+      reply('Done. You can close this tab.');
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      console.error(`Failed: ${msg}`);
+      process.exitCode = 1;
+      reply(`Failed: ${msg}`);
+    }
+    server.close();
+  })();
 });
 
 server.listen(PORT, '127.0.0.1', () => console.log(`Open this URL in your browser:\n\n${consent}\n`));
