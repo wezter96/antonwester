@@ -24,7 +24,7 @@ describe('worker fetch edges', () => {
         fetch: async () => new Response('page', { status: 404, headers: { 'Content-Type': 'text/html', 'X-Asset': 'kept' } }),
       },
     };
-    const res = await worker.fetch(new Request('https://antonwester.se/sv/kungalv/'), env as never);
+    const res = await worker.fetch(new Request('https://antonwester.se/sv/kungalv/'), env);
     expect(res.status).toBe(404);
     expect(await res.text()).toBe('page');
     expect(res.headers.get('Content-Type')).toContain('text/html');
@@ -40,7 +40,7 @@ describe('worker fetch edges', () => {
       method: 'POST',
       headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: 'hej', locale: 'sv' }),
-    }), env as never);
+    }), env);
     expect(denied.status).toBe(403);
     expect(await denied.json()).toEqual({ kind: 'contact' });
     expect(limited).toBe(false);
@@ -49,14 +49,14 @@ describe('worker fetch edges', () => {
       method: 'POST',
       headers: { Origin: 'https://antonwester.se', 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: 'hej', locale: 'sv' }),
-    }), { CHAT_LIMIT: okLimit() } as never);
+    }), { CHAT_LIMIT: okLimit() });
     expect(res.status).toBe(200);
     expect(res.headers.get('Cache-Control')).toBe('no-store');
     expect(await res.json()).toEqual({ kind: 'topics' });
   });
 
   it('rejects the wrong chat method, an oversized body, and a body that is not JSON', async () => {
-    const wrong = await worker.fetch(new Request('https://antonwester.se/api/chat'), {} as never);
+    const wrong = await worker.fetch(new Request('https://antonwester.se/api/chat'), {});
     expect(wrong.status).toBe(405);
     expect(wrong.headers.get('Allow')).toBe('POST');
 
@@ -65,21 +65,21 @@ describe('worker fetch edges', () => {
       method: 'POST',
       headers: { Origin: 'https://antonwester.se', 'Content-Type': 'application/json' },
       body,
-    }), env as never);
+    }), env);
     expect((await post('x'.repeat(4001))).status).toBe(413);
     expect((await post('{')).status).toBe(400);
   });
 
   it('sends booking to the slot and book handlers, and rejects the other method', async () => {
-    const slotsWrong = await worker.fetch(new Request('https://antonwester.se/api/booking/slots', { method: 'POST' }), {} as never);
+    const slotsWrong = await worker.fetch(new Request('https://antonwester.se/api/booking/slots', { method: 'POST' }), {});
     expect(slotsWrong.status).toBe(405);
     expect(slotsWrong.headers.get('Allow')).toBe('GET');
 
-    const bookWrong = await worker.fetch(new Request('https://antonwester.se/api/booking'), {} as never);
+    const bookWrong = await worker.fetch(new Request('https://antonwester.se/api/booking'), {});
     expect(bookWrong.status).toBe(405);
     expect(bookWrong.headers.get('Allow')).toBe('POST');
 
-    const slots = await worker.fetch(new Request('https://antonwester.se/api/booking/slots?week=2020-01-06'), { SLOTS_LIMIT: okLimit() } as never);
+    const slots = await worker.fetch(new Request('https://antonwester.se/api/booking/slots?week=2020-01-06'), { SLOTS_LIMIT: okLimit() });
     expect(slots.status).toBe(200);
     expect(slots.headers.get('Cache-Control')).toBe('no-store');
     expect(await slots.json()).toEqual({ slots: [] });
@@ -89,7 +89,7 @@ describe('worker fetch edges', () => {
       method: 'POST',
       headers: { Origin: 'https://antonwester.se' },
       body: form({ name: 'Ada', email: 'ada@x.se', message: 'Hej', _honey: 'bot' }),
-    }), { BOOK_LIMIT: okLimit(), MAIL: { send: async (m: unknown) => { sent.push(m); } } } as never);
+    }), { BOOK_LIMIT: okLimit(), MAIL: { send: async (m: unknown) => { sent.push(m); } } });
     expect(booked.status).toBe(200);
     expect(await booked.json()).toEqual({ result: 'booked' });
     expect(sent).toHaveLength(0);
