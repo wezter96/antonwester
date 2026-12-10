@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "typecheck": "astro sync && effect-tsgo tsrs --noEmit --fast",
+    "typecheck": "astro sync && effect-tsgo tsrs --noEmit",
     "test": "vitest run test/unit",
     "smoke": "vitest run test/smoke",
     "shots": "tsx scripts/shots.ts",
@@ -37,5 +37,10 @@
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261012.1": true,
+    "fsevents@2.3.3": true
   }
 }
