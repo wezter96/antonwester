@@ -1,5 +1,5 @@
-export const LENS = { amplitude: 22, spread: 0.006 } as const;
-export const RIPPLE = { stiffness: 0.045, damping: 0.07, coupling: 0.22, min: -30, max: 25, impulse: 26 } as const;
+const LENS = { amplitude: 22, spread: 0.006 } as const;
+const RIPPLE = { stiffness: 0.045, damping: 0.07, coupling: 0.22, min: -30, max: 25, impulse: 26 } as const;
 
 export function lensAt(pointerX: number, centerX: number, width: number): number {
   const d = (pointerX - centerX) / width;

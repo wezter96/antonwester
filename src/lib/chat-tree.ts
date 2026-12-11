@@ -3,7 +3,7 @@ import { pathFor, type Locale, type ServiceId } from '../content/routes';
 import { services } from '../content/services';
 import { ui } from '../content/ui';
 
-export interface ChatLink { label: string; href: string }
+interface ChatLink { label: string; href: string }
 export interface ChatAnswer { id: string; question: string; answer: string; links: ChatLink[] }
 export interface ChatTopic { id: string; label: string; intro: string; questions: ChatAnswer[] }
 

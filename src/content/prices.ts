@@ -1,7 +1,7 @@
 import type { Locale, ServiceId } from './routes';
 import type { Faq } from './types';
 
-export interface PriceRow {
+interface PriceRow {
   /** links the row to its service page; a row without one has no page */
   service?: ServiceId;
   name: string;

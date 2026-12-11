@@ -9,7 +9,7 @@ export interface PrivacyContent {
   sections: Array<{ h: string; p: string[] }>;
 }
 
-export const UPDATED = '2026-11-02';
+const UPDATED = '2026-11-02';
 
 export const privacy: Record<Locale, PrivacyContent> = {
   sv: {
