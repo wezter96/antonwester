@@ -45,11 +45,17 @@ export default {
     let form;
     try { form = await request.formData(); } catch { return reply(false); }
     const result = readSubmission(form);
+    // a filled honeypot is a bot even when the other fields are garbage; same answer as a person so it learns nothing
+    if (result.spam) return reply(true);
+    const rawEmail = form.get('email');
+    // a known sender too, including when the rest of the form would have been rejected
+    if (typeof rawEmail === 'string' && isBlocked(rawEmail, env.BLOCKED_SENDERS)) return reply(true);
     if (result.error) return reply(false);
-    // a filled honeypot or a blocked sender is a bot; it gets the same answer as a person so it learns nothing
-    if (result.spam || isBlocked(result.fields.email, env.BLOCKED_SENDERS)) return reply(true);
     // inbox-warming bots fill the form like a person, so only Turnstile's check stops them; without JavaScript the answer points to the address
-    if ((await checkTurnstile(request, env, form)) !== 'ok') return reply(false, 403);
+    const human = await checkTurnstile(request, env, form);
+    // a failed check is the visitor (403); unavailable is our side, the same class of failure as mail (502)
+    if (human === 'unavailable') return reply(false, 502);
+    if (human !== 'ok') return reply(false, 403);
 
     const subject = `${result.fields.inquiry || 'Förfrågan'} från ${result.fields.name}`;
     const raw = buildMessage(result.fields, { from: FROM, to: env.MAIL_TO, subject, id: crypto.randomUUID(), date: new Date() });

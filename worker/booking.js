@@ -114,7 +114,7 @@ export async function checkTurnstile(request, env, form) {
     }
     return verdict.success ? 'ok' : 'invalid';
   } catch (error) {
-    unavailable(error);
+    console.error('turnstile check failed', error);
     return 'unavailable';
   }
 }
