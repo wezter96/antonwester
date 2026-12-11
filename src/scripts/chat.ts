@@ -16,7 +16,7 @@ if (root && dataEl) {
   const input = form.querySelector('input')!;
   const send = form.querySelector('button')!;
   const asked: string[] = [];
-  const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  const sleep = (ms: number) => new Promise((done) => { setTimeout(done, ms); });
   let last = '';
   let busy = false;
   // where the current turn starts: the view scrolls there, so a long answer is read from its top

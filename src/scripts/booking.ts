@@ -14,8 +14,8 @@ declare global { interface Window { turnstile?: Turnstile } }
 const API = '/api/booking';
 const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
-const root = document.querySelector<HTMLElement>('[data-booking]');
-if (root) start(root);
+const bookingRoot = document.querySelector<HTMLElement>('[data-booking]');
+if (bookingRoot) start(bookingRoot);
 
 function start(root: HTMLElement): void {
   const { locale, siteKey, t } = JSON.parse(root.dataset.config!) as Config;
@@ -45,7 +45,7 @@ function start(root: HTMLElement): void {
     if (document.querySelector(`script[src="${TURNSTILE}"]`)) return;
     const script = document.createElement('script');
     script.src = TURNSTILE;
-    script.onload = () => {
+    script.addEventListener('load', () => {
       try {
         widget = window.turnstile!.render($('turnstile'), {
           sitekey: siteKey, language: locale, theme: document.documentElement.dataset.theme ?? 'auto',
@@ -56,9 +56,9 @@ function start(root: HTMLElement): void {
         console.error('Turnstile failed.', err);
         showDown();
       }
-    };
+    });
     // without the check the server refuses every booking, so say it now and not after the form is filled in
-    script.onerror = showDown;
+    script.addEventListener('error', showDown);
     document.head.append(script);
   }
 
@@ -133,7 +133,7 @@ function start(root: HTMLElement): void {
       if (asked !== latest) return;
       if (skipEmpty && !slots.length && week < last) {
         week = addWeeks(week, 1);
-        return load();
+        return await load();
       }
       render(slots);
       say(status, message || (slots.length ? '' : t.empty), message ? 'error' : '');
@@ -151,43 +151,45 @@ function start(root: HTMLElement): void {
   go(prev, -1);
   go(next, 1);
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!widget || !window.turnstile?.getResponse(widget)) return say(formStatus, t.verify, 'error');
-    const label = submit.textContent!;
-    const time = chosen.textContent!;
-    booking = true;
-    submit.disabled = true;
-    submit.textContent = t.sending;
-    say(formStatus, t.sending);
-    let result = 'unavailable';
-    try {
-      const response = await fetch(API, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      ({ result } = (await response.json()) as { result: string });
-    } catch (err) {
-      console.error('Booking failed.', err);
-    }
-    booking = false;
-    submit.disabled = false;
-    submit.textContent = label;
-    // a token works once, so any answer that keeps the form needs a new one
-    window.turnstile!.reset(widget);
+  form.addEventListener('submit', (event) => {
+    void (async () => {
+      event.preventDefault();
+      if (!widget || !window.turnstile?.getResponse(widget)) return say(formStatus, t.verify, 'error');
+      const label = submit.textContent ?? '';
+      const time = chosen.textContent ?? '';
+      booking = true;
+      submit.disabled = true;
+      submit.textContent = t.sending;
+      say(formStatus, t.sending);
+      let result = 'unavailable';
+      try {
+        const response = await fetch(API, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        ({ result } = (await response.json()) as { result: string });
+      } catch (err) {
+        console.error('Booking failed.', err);
+      }
+      booking = false;
+      submit.disabled = false;
+      submit.textContent = label;
+      // a token works once, so any answer that keeps the form needs a new one
+      window.turnstile?.reset(widget);
 
-    if (result === 'booked') {
-      app.hidden = true;
-      const done = $('booked');
-      say($('booked-time'), time);
-      done.hidden = false;
-      done.focus();
-    } else if (result === 'taken') {
-      say(formStatus, '');
-      await load(t.taken);
-      weekTitle.focus();
-    } else if (result === 'limited' || result === 'invalid') {
-      say(formStatus, t[result], 'error');
-    } else {
-      showDown(); // full, unavailable, forbidden
-    }
+      if (result === 'booked') {
+        app.hidden = true;
+        const done = $('booked');
+        say($('booked-time'), time);
+        done.hidden = false;
+        done.focus();
+      } else if (result === 'taken') {
+        say(formStatus, '');
+        await load(t.taken);
+        weekTitle.focus();
+      } else if (result === 'limited' || result === 'invalid') {
+        say(formStatus, t[result], 'error');
+      } else {
+        showDown(); // full, unavailable, forbidden
+      }
+    })();
   });
 
   say($('zone'), fillTemplate(t.zone, { zone: timeZone.replaceAll('_', ' ') }));

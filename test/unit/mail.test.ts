@@ -41,11 +41,11 @@ describe('contact mail', () => {
     const [head, body] = raw.split('\r\n\r\n');
     expect(head).toContain('Reply-To: asa@example.se');
     expect(head).toContain('To: me@example.com');
-    const subject = head!.match(/Subject: =\?UTF-8\?B\?(.+)\?=/)![1]!;
+    const subject = head.match(/Subject: =\?UTF-8\?B\?(.+)\?=/)![1];
     expect(new TextDecoder().decode(Uint8Array.from(atob(subject), (c) => c.charCodeAt(0)))).toBe('Förfrågan från Åsa');
-    const text = new TextDecoder().decode(Uint8Array.from(atob(body!.replace(/\r\n/g, '')), (c) => c.charCodeAt(0)));
+    const text = new TextDecoder().decode(Uint8Array.from(atob(body.replace(/\r\n/g, '')), (c) => c.charCodeAt(0)));
     expect(text).toContain('Namn: Åsa Öberg');
     expect(text).toContain('Meddelande:\nHej!\nVi vill automatisera fakturor.');
-    expect(body!.split('\r\n').every((line) => line.length <= 76)).toBe(true);
+    expect(body.split('\r\n').every((line) => line.length <= 76)).toBe(true);
   });
 });

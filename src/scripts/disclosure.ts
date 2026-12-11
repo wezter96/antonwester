@@ -13,7 +13,7 @@ function bind(details: HTMLDetailsElement): void {
 
   const closedHeight = () => {
     const s = getComputedStyle(details);
-    const frame = parseFloat(s.paddingTop) + parseFloat(s.paddingBottom) + parseFloat(s.borderTopWidth) + parseFloat(s.borderBottomWidth);
+    const frame = Number.parseFloat(s.paddingTop) + Number.parseFloat(s.paddingBottom) + Number.parseFloat(s.borderTopWidth) + Number.parseFloat(s.borderBottomWidth);
     return summary.getBoundingClientRect().height + frame;
   };
 

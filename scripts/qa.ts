@@ -37,7 +37,7 @@ const browser = await chromium.launch({ channel: 'chrome' });
   check(hidden.length === 0, `reduced motion: every client logo visible (${hidden.join(', ') || 'all'})`);
   await page.locator('#scan').scrollIntoViewIfNeeded();
   await page.locator('#scan input[type=range]').evaluate((el: HTMLInputElement) => { el.value = '80'; el.dispatchEvent(new Event('input', { bubbles: true })); });
-  const early = await page.evaluate(() => new Promise<string>((r) => setTimeout(() => r(document.querySelector('[data-out]')!.textContent!), 50)));
+  const early = await page.evaluate(() => new Promise<string>((r) => { setTimeout(() => r(document.querySelector('[data-out]')!.textContent ?? ''), 50); }));
   await page.waitForTimeout(900);
   const late = await page.textContent('[data-out]');
   check(early === late, `reduced motion: scan result lands at once (${early} → ${late})`);

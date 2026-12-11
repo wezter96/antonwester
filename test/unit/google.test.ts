@@ -49,12 +49,12 @@ describe('busyTimes', () => {
 
   it('throws when the calendar reports errors, instead of returning no busy times', async () => {
     stub(json({ calendars: { primary: { errors: [{ reason: 'notFound' }], busy: [] } } }));
-    await expect(busyTimes(env, 'a', 'b')).rejects.toThrow();
+    await expect(busyTimes(env, 'a', 'b')).rejects.toThrow('google freeBusy gave no usable answer');
   });
 
   it('throws when there is no busy array', async () => {
     stub(json({ calendars: { primary: {} } }));
-    await expect(busyTimes(env, 'a', 'b')).rejects.toThrow();
+    await expect(busyTimes(env, 'a', 'b')).rejects.toThrow('google freeBusy gave no usable answer');
   });
 
   it('throws on a 500 with the status', async () => {

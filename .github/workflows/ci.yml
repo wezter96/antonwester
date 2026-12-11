@@ -41,6 +41,9 @@ jobs:
           restore-keys: |
             astro-assets-${{ runner.os }}-
 
+      - name: Lint
+        run: npm run lint
+
       - name: Typecheck
         run: npm run typecheck
 

@@ -7,18 +7,23 @@ const LIMITS = { name: 200, email: 254, company: 200, inquiry: 200, estimate: 40
 const LABELS = { name: 'Namn', email: 'E-post', company: 'Företag', inquiry: 'Gäller', estimate: 'Uppskattning', message: 'Meddelande' };
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 // \s does not cover NUL and the other non-space controls, which must not reach Reply-To
+// oxlint-disable-next-line no-control-regex -- the range is the control characters this rejects
 const CONTROLS = /[\u0000-\u001F\u007F]/;
+
+/** A file input is not a name or a message. */
+function fieldText(form, key) {
+  const value = form.get(key);
+  return typeof value === 'string' ? value : '';
+}
 
 /** @param {FormData} form */
 export function readSubmission(form) {
   // present on errors too, so the contact handler can answer a bot before describing what failed
-  const spam = String(form.get('_honey') ?? '') !== '';
+  const spam = fieldText(form, '_honey') !== '';
   /** @type {Record<string, string>} */
   const fields = {};
   for (const key of Object.keys(LIMITS)) {
-    const raw = form.get(key);
-    // a file input is not a field; String(file) is "[object File]" and would pass the checks
-    const value = typeof raw === 'string' ? raw.trim() : '';
+    const value = fieldText(form, key).trim();
     if (value.length > LIMITS[key]) return { error: `${key} is too long`, spam };
     fields[key] = value;
   }
