@@ -1,3 +1,4 @@
+import { countConversion } from './lib/conversions';
 import type { Locale } from '../content/routes';
 import type { Ui } from '../content/types';
 import { fillTemplate } from './lib/scan-math';
@@ -180,6 +181,7 @@ function start(root: HTMLElement): void {
         say($('booked-time'), time);
         done.hidden = false;
         done.focus();
+        void countConversion('intro-booked');
       } else if (result === 'taken') {
         say(formStatus, '');
         await load(t.taken);

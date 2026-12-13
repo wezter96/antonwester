@@ -4,10 +4,15 @@ export const home: L10n<HomeContent> = {
   sv: {
     seo: {
       title: 'AI-konsult i Göteborg | Anton Wester',
-      description: 'AI-konsult i Göteborg. Jag hittar var AI kan spara tid i er verksamhet, bygger lösningen och sköter den åt er. Boka ett introsamtal.',
+      description: 'AI-konsult i Göteborg. Jag bygger och sköter AI som sorterar kundmejl och föreslår svar som ni godkänner. Se priser eller boka ett gratis introsamtal.',
     },
     h1Tail: 'AI-konsult i Göteborg.',
-    offer: 'Jag identifierar var AI och automation skapar värde i er verksamhet och tar hand om både utveckling och underhåll.',
+    offer: 'Jag hittar det som tar tid i ert team och bygger AI som avlastar er. Den kan till exempel sortera kundmejl och föreslå svar som ni godkänner.',
+    profile: 'Jag är ingenjör från Chalmers och har lett utvecklingsteam på weapp. Jag bygger själv och sköter driften när ni är igång.',
+    freeCall: 'Boka ett gratis introsamtal',
+    pricingLink: 'Se priser och upplägg',
+    exampleHeading: 'Från produkttext till godkänd översättning',
+    example: 'I Copyset föreslår AI en översättning med hjälp av er ordlista och tidigare godkända texter. En kollega granskar förslaget och kan ändra ordval innan texten publiceras.',
     approach: [
       { word: 'Hitta.', service: 'assessment', linkLabel: 'Om AI-kartläggning',
         lead: 'Jag sitter med dem som gör jobbet', body: 'och ser var tiden går. Ni får en lista över var AI sparar mest tid, vad det kostar och vad som ska göras av människor. Listan är er, även om vi inte går vidare.' },
@@ -23,7 +28,7 @@ export const home: L10n<HomeContent> = {
     bio: [
       'Jag har programmerat i över tio år och byggt appar och webbtjänster i yrket sedan 2019. Jag är högskoleingenjör i datateknik från Chalmers. Jag har lett utvecklingsteam på weapp och hjälpt flera kunder i egen regi.',
       'I dag bygger jag AI-lösningar åt företag, från idé till färdig tjänst.',
-      'Jag arbetar för företag som vill ha AI i verksamhetens flöden: jag hittar var värdet ska samlas, bygger och testar lösningen, och lämnar över med dokumentation så teamet kan ta vid. I mina projekt använder jag verktyg i vardagen och mäter resultatet innan det släpptes för kunder.',
+      'Jag testar lösningen på riktiga exempel innan ni börjar använda den. Vill ni ta över driften får ni dokumentation och en genomgång med ert team.',
     ],
     experience: [
       { years: '2024–', role: 'AI-konsult och utvecklare', org: 'Anton Wester AB' },
@@ -58,10 +63,15 @@ export const home: L10n<HomeContent> = {
   en: {
     seo: {
       title: 'AI Consultant in Gothenburg | Anton Wester',
-      description: 'AI consultant in Gothenburg. I find where AI can save time in your business, build the solution and look after it for you. Book an intro call.',
+      description: 'AI consultant in Gothenburg. I build and run AI that sorts customer emails and drafts replies for your team to approve. See pricing or book a free intro call.',
     },
     h1Tail: 'AI consultant in Gothenburg.',
-    offer: 'I identify where AI and automation create value in your business and take care of both development and maintenance.',
+    offer: 'I find the tasks that take up your team’s time and build AI to help. It can sort customer emails and draft replies for your team to approve.',
+    profile: 'I studied computer engineering at Chalmers and led development teams at weapp. I build the software myself and keep it running for you.',
+    freeCall: 'Book a free intro call',
+    pricingLink: 'See pricing and options',
+    exampleHeading: 'From product copy to approved translation',
+    example: 'In my product Copyset, AI drafts a translation using your glossary and previously approved translations. A teammate reviews the wording and can edit it before publication.',
     approach: [
       { word: 'Find.', service: 'assessment', linkLabel: 'About the AI assessment',
         lead: 'I sit with the people who do the work', body: 'and see where the time goes. You get a list of where AI saves the most time, what it costs and what people should keep doing. The list is yours, even if we stop there.' },
@@ -77,7 +87,7 @@ export const home: L10n<HomeContent> = {
     bio: [
       'I’ve been programming for more than ten years and building apps and web services professionally since 2019. I studied computer engineering at Chalmers. I’ve led development teams at weapp and helped several clients through my own company.',
       'Today I build AI solutions for companies, from idea to a finished service.',
-      'I work with companies that want AI in the business flows, from idea to a finished service: I find where the value belongs, build and test, and hand over with documentation so the team can take it from there. I use everyday tools in my projects and measure the result before it reaches customers.',
+      'I test the software on real examples before your team starts using it. If you want to run it yourselves, I provide documentation and walk your team through it.',
     ],
     experience: [
       { years: '2024–', role: 'AI consultant and developer', org: 'Anton Wester AB' },

@@ -9,8 +9,8 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
       tagline: 'en headhunter för bostäder',
       h1: 'SökHem: en headhunter för bostäder',
       seo: {
-        title: 'SökHem: AI-driven bostadsmatchning | Anton Wester',
-        description: 'SökHem matchar köpare med rätt bostad varje dag och låter säljare annonsera gratis. Startat, byggt och drivet av Anton Wester med hjälp av AI.',
+        title: 'SökHem – så matchas köpare med bostäder | Anton Wester',
+        description: 'Så byggde jag SökHem. Fasta regler matchar bostäder mot köparens krav på pris, läge och restid. AI hjälper till med områdesguider och svar i chatten.',
       },
       url: 'https://sokhem.se',
       privateLabel: null,
@@ -116,8 +116,8 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
       tagline: 'a headhunter for homes',
       h1: 'SökHem: a headhunter for homes',
       seo: {
-        title: 'SökHem: AI-powered home matching | Anton Wester',
-        description: 'SökHem matches buyers with the right home every day and lets sellers list for free. Started, built and run by Anton Wester with help from AI.',
+        title: 'SökHem – how buyers find matching homes | Anton Wester',
+        description: 'How I built SökHem. Rules match homes to each buyer’s budget, location and commute. AI helps write area guides and answer questions in chat.',
       },
       url: 'https://sokhem.se',
       privateLabel: null,

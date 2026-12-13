@@ -3,8 +3,8 @@
 export const FROM = 'form@antonwester.se';
 export const ORIGIN = 'https://antonwester.se';
 
-const LIMITS = { name: 200, email: 254, company: 200, inquiry: 200, estimate: 4000, message: 5000 };
-const LABELS = { name: 'Namn', email: 'E-post', company: 'Företag', inquiry: 'Gäller', estimate: 'Uppskattning', message: 'Meddelande' };
+const LIMITS = { name: 200, email: 254, company: 200, inquiry: 200, message: 5000 };
+const LABELS = { name: 'Namn', email: 'E-post', company: 'Företag', inquiry: 'Gäller', message: 'Meddelande' };
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 // \s does not cover NUL and the other non-space controls, which must not reach Reply-To
 // oxlint-disable-next-line no-control-regex -- the range is the control characters this rejects
@@ -59,7 +59,7 @@ function base64(text) {
 export function buildMessage(fields, { from, to, subject, id, date }) {
   const body = Object.entries(LABELS)
     .filter(([key]) => fields[key])
-    .map(([key, label]) => (key === 'message' || key === 'estimate' ? `${label}:\n${fields[key]}` : `${label}: ${fields[key]}`))
+    .map(([key, label]) => (key === 'message' ? `${label}:\n${fields[key]}` : `${label}: ${fields[key]}`))
     .join('\n\n');
   return [
     `From: antonwester.se <${from}>`,

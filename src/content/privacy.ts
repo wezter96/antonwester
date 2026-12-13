@@ -9,7 +9,7 @@ export interface PrivacyContent {
   sections: Array<{ h: string; p: string[] }>;
 }
 
-const UPDATED = '2026-11-02';
+const UPDATED = '2026-12-13';
 
 export const privacy: Record<Locale, PrivacyContent> = {
   sv: {
@@ -40,7 +40,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
       },
       {
         h: 'Statistik',
-        p: ['Sidan använder Umami för besöksstatistik.'],
+        p: ['Jag använder Umami för att räkna besök, bokade samtal och skickade kontaktformulär. Innehållet i formulären skickas inte till Umami.'],
       },
       {
         h: 'Varför, hur länge och dina rättigheter',
@@ -86,7 +86,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
       },
       {
         h: 'Statistics',
-        p: ['The site uses Umami for visitor statistics.'],
+        p: ['I use Umami to count visits, booked calls and contact form submissions. Form contents are never sent to Umami.'],
       },
       {
         h: 'Why, how long, and your rights',

@@ -39,7 +39,7 @@ const ADDRESS = { '@type': 'PostalAddress', addressLocality: 'Göteborg', addres
 
 const organizationLd = (): Ld => ({
   '@context': CTX, '@type': 'Organization', '@id': ORG, name: site.company, url: SITE_URL,
-  email: site.email, logo: `${SITE_URL}/monogram.svg`, address: ADDRESS, founder: { '@id': PERSON }, sameAs: [site.linkedin, site.github],
+  email: site.email, logo: `${SITE_URL}/monogram.svg`, address: ADDRESS, founder: { '@id': PERSON },
 });
 
 const personLd = (l: Locale): Ld => ({
@@ -51,7 +51,7 @@ const personLd = (l: Locale): Ld => ({
     'AI agents', 'LLM integration', 'Local LLMs', 'Retrieval-augmented generation', 'Model fine-tuning', 'Process automation', 'Workflow automation', 'Model Context Protocol', 'TypeScript', 'React', 'React Native',
     'Full-stack web development', 'Mobile app development', 'Software architecture', 'DevOps', 'Test automation', 'Search engine optimization',
   ],
-  sameAs: [site.linkedin, site.github, 'https://openaudit.se', 'https://sokhem.se', 'https://webnu.se'],
+  sameAs: [site.linkedin, site.github],
 });
 
 const websiteLd = (): Ld => ({

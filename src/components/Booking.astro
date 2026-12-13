@@ -20,10 +20,14 @@ const mail = `mailto:${site.email}`;
       <h2 class="week" data-week tabindex="-1"></h2>
       <button class="step" type="button" data-next>{c.next} ›</button>
     </div>
+    <p class="zone" data-zone></p>
     <div class="days" data-days aria-busy="true"></div>
     <p class="status" data-status role="status"></p>
-    <p class="zone" data-zone></p>
 
+    <p class="help">
+      {locale === 'sv' ? 'Passar ingen tid? Mejla mig på' : 'Can’t find a time? Email me at'}
+      <a class="lnk" href={mail}>{site.email}</a>
+    </p>
     <form data-form hidden>
       <h3 class="chosen sub" data-chosen tabindex="-1"></h3>
       <input type="hidden" name="start" />
@@ -89,6 +93,8 @@ const mail = `mailto:${site.email}`;
 
   .status { color: var(--soft); min-height: 1.5em; }
   .status[data-state='error'] { color: var(--hot); }
+  .help { overflow-wrap: anywhere; }
+  .app > .status:empty { display: none; }
   .zone, .privacy { color: var(--soft); font-size: .875rem; }
 
   form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--gutter); padding-top: 24px; border-top: 2px solid var(--rule); }
@@ -103,7 +109,7 @@ const mail = `mailto:${site.email}`;
     padding: 10px 0; color: var(--fg); font-weight: 400; min-height: 44px;
   }
   input::placeholder, textarea::placeholder { color: var(--soft); }
-  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   textarea { min-height: 112px; resize: vertical; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* taste-skill-ignore: off-screen honeypot box, not a rule */
   .submit { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }

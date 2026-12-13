@@ -13,7 +13,7 @@ const { locale } = Astro.props;
 const t = ui[locale];
 const page: PageRef = { kind: 'book' };
 ---
-<Base head={headForBook(locale)}>
+<Base head={headForBook(locale)} chat={false}>
   <Nav locale={locale} page={page} standalone />
   <main id="main">
     <PageHero locale={locale} h1={t.book} intro={t.booking.meta} book={false} />

@@ -7,7 +7,8 @@ import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import PageHero from '../components/PageHero.astro';
 import Scan from '../components/Scan.astro';
-import { pathFor, type Locale, type PageRef, type ServiceId } from '../content/routes';
+import { guides } from '../content/guides';
+import { pathFor, type GuideId, type Locale, type PageRef, type ServiceId } from '../content/routes';
 import { services } from '../content/services';
 import { ui } from '../content/ui';
 import { headForService } from '../lib/seo';
@@ -17,6 +18,11 @@ const { id, locale } = Astro.props;
 const s = services[id][locale];
 const t = ui[locale];
 const L = t.serviceLabels;
+const guideByService: Record<ServiceId, GuideId> = {
+  assessment: 'value-pricing', development: 'ai-evaluation', agents: 'ai-agents',
+  automation: 'ai-automation', operations: 'local-ai', cto: 'ai-evaluation',
+};
+const guide = guides[guideByService[id]][locale];
 const page: PageRef = { kind: 'service', id };
 // the form keeps the spec's five inquiry options; agents and automation are AI development
 const inquiry = t.contact.inquiries.includes(s.name) ? s.name : services.development[locale].name;
@@ -50,6 +56,7 @@ const inquiry = t.contact.inquiries.includes(s.name) ? s.name : services.develop
         <h2 class="sub">{L.first}</h2>
         <div class="col">
           <p class="lead">{s.firstEngagement}</p>
+          <p><a class="lnk" href={pathFor({ kind: 'guide', id: guide.id }, locale)}>{guide.h1}</a></p>
           <p>{L.homeLead} <a class="lnk" href={pathFor({ kind: 'home' }, locale)}>{L.homeLink}</a>.</p>
           <p><a class="lnk" href={pathFor({ kind: 'prices' }, locale)}>{t.footer.prices}</a></p>
         </div>

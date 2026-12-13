@@ -7,31 +7,35 @@ const { locale, page, standalone = false } = Astro.props;
 const t = ui[locale];
 const home = pathFor({ kind: 'home' }, locale);
 const prefix = page.kind === 'home' && !standalone ? '' : home;
-const hrefFor = (id: string) =>
-  id === 'guides' ? pathFor({ kind: 'guideIndex' }, locale) : id === 'contact' && !standalone ? '#contact' : `${prefix}#${id}`;
+const hrefFor = (id: string) => {
+  if (id === 'guideIndex' || id === 'about' || id === 'prices') return pathFor({ kind: id }, locale);
+  if (id === 'contact' && !standalone) return '#contact';
+  return `${prefix}#${id}`;
+};
 const other = otherLocale(locale);
 const links = [
   ['work', t.nav.work],
   ['approach', t.nav.approach],
   ['about', t.nav.about],
-  ['guides', t.nav.guides],
+  ['prices', t.footer.prices],
+  ['guideIndex', t.nav.guides],
   ['contact', t.nav.contact],
 ] as const;
 ---
 <header class="nav">
   <a class="mark" href={home}><Monogram /><span>Anton Wester</span></a>
   <!-- on small screens the booking button and the menu button sit on the right, where the thumb is; the menu is a popover, so it opens without JS -->
-  <a class="btn bar-cta" href={bookingUrl(locale)}>{t.bookShort}</a>
+  {page.kind !== 'book' && <a class="btn bar-cta" href={bookingUrl(locale)}>{t.bookShort}</a>}
   <button class="theme" type="button" data-theme-toggle aria-pressed="false" aria-label={t.darkMode}>
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
   </button>
   <button class="toggle" type="button" popovertarget="menu" aria-label={t.menu}><span class="burger" aria-hidden="true"></span></button>
   <nav id="menu" popover aria-label={t.navLabel}>
     <ul>
-      {links.map(([id, label], i) => <li style={`--i:${i}`}><a href={hrefFor(id)}>{label}</a></li>)}
+      {links.map(([id, label], i) => <li style={`--i:${i}`}><a href={hrefFor(id)} aria-current={id === page.kind ? 'page' : undefined}>{label}</a></li>)}
       <li style={`--i:${links.length}`}><a data-lang-switch href={pathFor(page, other)} hreflang={other} lang={other}>{t.switchLabel}</a></li>
     </ul>
-    <a class="btn cta" href={bookingUrl(locale)}>{t.bookShort}</a>
+    {page.kind !== 'book' && <a class="btn cta" href={bookingUrl(locale)}>{t.bookShort}</a>}
   </nav>
 </header>
 
@@ -73,7 +77,7 @@ const links = [
     display: flex; justify-content: space-between; align-items: center; gap: 24px; font-weight: 500;
     transition: opacity .8s ease .2s, transform .4s var(--ease-in-out);
   }
-  :global(.pre) .nav { opacity: 0; }
+
   /* a keyboard user tabbing into the bar always sees it */
   .nav[data-hidden]:not(:focus-within) { transform: translateY(-100%); }
   .mark { display: inline-flex; align-items: center; gap: .6em; font-weight: 700; white-space: nowrap; text-decoration: none; min-height: 44px; }
@@ -84,12 +88,12 @@ const links = [
     content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: .09em; background: currentColor;
     transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease-in-out);
   }
-  ul a:hover::after, ul a:focus-visible::after { transform: none; }
+  ul a[aria-current]::after, ul a:hover::after, ul a:focus-visible::after { transform: none; }
   .theme { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .theme svg { transition: transform .6s var(--ease-in-out); }
   .theme[aria-pressed='true'] svg { transform: rotate(180deg); }
 
-  @media (min-width: 901px) {
+  @media (min-width: 1051px) {
     .toggle, .bar-cta { display: none; }
     /* the theme toggle sits last in the bar on wide screens */
     .theme { order: 1; margin-left: -12px; }
@@ -103,8 +107,9 @@ const links = [
     .cta { min-height: 44px; padding: .6rem 1.15rem; }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1050px) {
     .nav { gap: 12px; }
+    .mark + .theme { margin-left: auto; }
     .bar-cta { margin-left: auto; min-height: 44px; padding: .55rem 1rem; white-space: nowrap; }
     .toggle { position: relative; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     /* three lines; the outer two turn into a cross while the menu is open */

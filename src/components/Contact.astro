@@ -18,6 +18,7 @@ const c = t.contact;
     <p class="avail"><span class="dot" aria-hidden="true"></span>{c.availability}</p>
   </div>
   <form
+    id="contact-form" tabindex="-1"
     data-contact
     method="POST"
     action={site.formAction}
@@ -28,7 +29,6 @@ const c = t.contact;
     data-submit={c.submit}
   >
     <p class="form-h">{c.formHeading}</p>
-    <input type="hidden" name="estimate" value="" />
     <div class="hp" aria-hidden="true">
       <label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
     </div>
@@ -40,7 +40,7 @@ const c = t.contact;
         {c.inquiries.map((o) => <option value={o} selected={o === inquiry}>{o}</option>)}
       </select>
     </label>
-    <label class="full">{c.fields.message}<textarea name="message" rows="6" placeholder={c.placeholders.message} required></textarea></label>
+    <label class="full">{c.fields.message}<textarea id="contact-message" name="message" maxlength="5000" rows="6" placeholder={c.placeholders.message} required></textarea></label>
     <div class="full" data-turnstile data-sitekey={site.turnstileSiteKey} data-locale={locale}></div>
     <div class="submit">
       <button class="btn" type="submit">{c.submit}</button>
@@ -61,6 +61,7 @@ const c = t.contact;
   .avail { margin-top: 20px; color: var(--soft); display: flex; align-items: center; gap: 10px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 25%, transparent); }
   form { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--gutter); }
+  #contact-form:focus { outline: none; }
   .form-h { grid-column: 1 / -1; font-size: var(--step-lead); font-weight: 700; }
   label { display: grid; gap: 8px; font-weight: 600; }
   .full { grid-column: 1 / -1; }
@@ -70,7 +71,7 @@ const c = t.contact;
   }
   select option { color: #0C1E22; }
   input::placeholder, textarea::placeholder { color: var(--soft); }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   textarea { min-height: 140px; resize: vertical; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* taste-skill-ignore: off-screen honeypot box, not a rule */
   .submit { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }

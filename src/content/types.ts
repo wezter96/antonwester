@@ -94,6 +94,8 @@ export interface CaseContent {
 
 export interface CityContent {
   id: CityId;
+  service: ServiceId;
+  example: GuideId | 'copyset';
   name: string;
   region: string;
   nearby: string[];
@@ -119,6 +121,11 @@ export interface HomeContent {
   seo: Seo;
   h1Tail: string;
   offer: string;
+  profile: string;
+  freeCall: string;
+  pricingLink: string;
+  example: string;
+  exampleHeading: string;
   approach: Stage[];
   workHeading: string;
   alsoLine: string;
@@ -158,7 +165,9 @@ export interface Ui {
     send: string;
     method: string;
     message: { head: string; line: string; total: string };
-    mailSubject: string;
+    copy: string;
+    copied: string;
+    manualCopy: string;
   };
   work: { privateTag: string; readCase: string; visit: string };
   faqHeading: string;
@@ -205,6 +214,6 @@ export interface Ui {
   footer: { org: string; services: string; cities: string; guides: string; cv: string; privacy: string; about: string; prices: string };
   caseLabels: { what: string; how: string; proves: string; stack: string; next: string; service: string; prices: string; faq: string };
   serviceLabels: { what: string; steps: string; fits: string; first: string; cases: string; faq: string; homeLead: string; homeLink: string; related: string };
-  cityLabels: { nearby: string; delivery: string; services: string; neighbours: string; useCases: string; products: string };
+  cityLabels: { nearby: string; delivery: string; neighbours: string; useCases: string };
   notFound: { title: string; body: string; home: string };
 }

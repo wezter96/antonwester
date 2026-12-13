@@ -5,10 +5,10 @@ import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import PageHero from '../components/PageHero.astro';
-import { cases } from '../content/cases';
+import { guides } from '../content/guides';
 import { cities } from '../content/cities';
 import { home } from '../content/home';
-import { CASE_IDS, SERVICE_IDS, pathFor, type CityId, type Locale, type PageRef } from '../content/routes';
+import { pathFor, type CityId, type Locale, type PageRef } from '../content/routes';
 import { services } from '../content/services';
 import { ui } from '../content/ui';
 import { fillTemplate } from '../scripts/lib/scan-math';
@@ -19,6 +19,8 @@ const { id, locale } = Astro.props;
 const c = cities[id][locale];
 const t = ui[locale];
 const L = t.cityLabels;
+const example: PageRef = c.example === 'copyset' ? { kind: 'case', id: 'copyset' } : { kind: 'guide', id: c.example };
+const exampleTitle = example.kind === 'case' ? (locale === 'sv' ? 'Så fungerar Copyset' : 'How Copyset works') : guides[example.id][locale].h1;
 const page: PageRef = { kind: 'city', id };
 ---
 <Base head={headForCity(id, locale)} intro>
@@ -30,7 +32,11 @@ const page: PageRef = { kind: 'city', id };
     </PageHero>
     <section class="copy" data-ground="fog">
       <div class="block grid">
-        <div class="col">{c.paragraphs.map((p) => <p>{p}</p>)}</div>
+        <h2 class="sub">{locale === 'sv' ? 'Ett exempel' : 'An example'}</h2>
+        <div class="col">
+          {c.paragraphs.map((p) => <p>{p}</p>)}
+          <p><a class="lnk" href={pathFor(example, locale)}>{exampleTitle}</a></p>
+        </div>
       </div>
       <div class="block grid">
         <h2 class="sub">{fillTemplate(L.useCases, { city: c.name })}</h2>
@@ -38,19 +44,13 @@ const page: PageRef = { kind: 'city', id };
       </div>
       <div class="block grid">
         <h2 class="sub">{L.delivery}</h2>
-        <div class="col"><p>{c.deliveryMode.charAt(0).toUpperCase() + c.deliveryMode.slice(1)}.</p></div>
+        <div class="col">
+          <p>{c.deliveryMode.charAt(0).toUpperCase() + c.deliveryMode.slice(1)}.</p>
+          <p><a class="lnk" href={pathFor({ kind: 'service', id: c.service }, locale)}>{services[c.service][locale].name}</a></p>
+        </div>
       </div>
     </section>
-    <section class="copy links-band" data-ground="fog2">
-      <div class="block grid">
-        <h2 class="sub">{L.services}</h2>
-        <p class="col links">{SERVICE_IDS.map((id) => <a class="lnk" href={pathFor({ kind: 'service', id }, locale)}>{services[id][locale].name}</a>)}</p>
-      </div>
-      <div class="block grid">
-        <h2 class="sub">{L.products}</h2>
-        <p class="col links">{CASE_IDS.map((id) => <a class="lnk" href={pathFor({ kind: 'case', id }, locale)}>{cases[id][locale].name}</a>)}</p>
-      </div>
-    </section>
+
     <Faq id="faq" heading={t.faqHeading} items={c.faq} />
     <section class="copy near" data-ground="fog">
       <div class="block grid">

@@ -1,3 +1,4 @@
+import { pricingExample } from '../prices';
 import type { GuideContent, L10n } from '../types';
 
 export const valuePricing: L10n<GuideContent> = {
@@ -9,10 +10,11 @@ export const valuePricing: L10n<GuideContent> = {
         'Därför tar jag betalt för vad en AI-lösning ger er och inte per timme. Så räknar vi värdet, så sätts priset och när modellen inte passar.',
     },
     h1: 'Värdebaserat pris: därför säljer jag inte timmar',
-    promise: 'Priset utgår från det värde lösningen skapar för er och ligger klart under det.',
+    promise: 'Vi räknar på vad ni kan göra med tiden ni får tillbaka.',
     intro:
-      'Innan vi börjar räknar vi tillsammans ut vad lösningen sparar eller tjänar åt er. Priset sätts som en mindre del av det värdet, så att investeringen lönar sig för er.',
+      'Innan vi börjar räknar vi tillsammans ut vad lösningen sparar eller tjänar åt er. Ni får ett fast pris och en uppskattning av driftkostnaden så att ni kan avgöra om det lönar sig.',
     published: '2026-11-25',
+    updated: '2026-12-13',
     readingMinutes: 5,
     sections: [
       {
@@ -40,16 +42,7 @@ export const valuePricing: L10n<GuideContent> = {
       },
       {
         heading: 'Så räknar vi',
-        paragraphs: [
-          'Vi börjar med era egna siffror. Säg att en person lägger två timmar om dagen på att sortera och besvara mejl. Det blir ungefär 440 timmar om året. Kostar en timme er 600 kr med lön och avgifter är flödet värt 264 000 kr om året.',
-          'Priset hamnar klart under det värdet. Skillnaden är er vinst.',
-        ],
-        list: [
-          'Tid som går fri för annat arbete.',
-          'Snabbare svar som ger fler affärer.',
-          'Färre fel och mindre dubbelarbete.',
-          'Saker ni inte kunde göra alls förut.',
-        ],
+        paragraphs: pricingExample.sv,
       },
       {
         heading: 'Vad ni får',
@@ -91,10 +84,11 @@ export const valuePricing: L10n<GuideContent> = {
         'Why I charge for what an AI solution does for you and not by the hour. How we work out the value, how the price is set and when the model doesn’t fit.',
     },
     h1: 'Value-based pricing: why I don’t sell hours',
-    promise: 'The price starts from the value the solution creates for you and sits well below it.',
+    promise: 'We work out what you could do with the time you get back.',
     intro:
-      'Before we start, we work out together what the solution saves or earns you. The price is set as a smaller share of that value, so the investment pays off for you.',
+      'Before we start, we work out together what the solution saves or earns you. You get a fixed price and an estimate of running costs so you can decide whether it pays off.',
     published: '2026-11-25',
+    updated: '2026-12-13',
     readingMinutes: 5,
     sections: [
       {
@@ -122,16 +116,7 @@ export const valuePricing: L10n<GuideContent> = {
       },
       {
         heading: 'How we work it out',
-        paragraphs: [
-          'We start with your own numbers. Say a person spends two hours a day sorting and answering email. That’s about 440 hours a year. If an hour costs you SEK 600 with salary and fees, the flow is worth SEK 264,000 a year.',
-          'The price lands well below that value. The difference is your gain.',
-        ],
-        list: [
-          'Time freed up for other work.',
-          'Faster replies that win more business.',
-          'Fewer errors and less double work.',
-          'Things you couldn’t do at all before.',
-        ],
+        paragraphs: pricingExample.en,
       },
       {
         heading: 'What you get',

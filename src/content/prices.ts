@@ -17,12 +17,28 @@ export interface PricesContent {
   h1: string;
   intro: string;
   rows: PriceRow[];
-  sections: Array<{ heading: string; paragraphs: string[]; list?: string[] }>;
+  sections: Array<{ heading: string; guideLink?: string; paragraphs: string[]; list?: string[] }>;
   webnu: { heading: string; text: string; link: string };
   faq: Faq[];
 }
 
 export const WEBNU_URL = 'https://webnu.se/';
+
+// Same assumptions as the customer service example in the hours calculator.
+export const pricingExample: Record<Locale, string[]> = {
+  sv: [
+    'Räkneexempel med kundmejl. Tio timmar i veckan under 46 veckor blir 460 timmar om året. Vid en intern kostnad på 600 kr i timmen kostar arbetet i dag 276 000 kr per år.',
+    'Anta att sortering, svarsutkast och registrering tar 70 % av tiden. Om AI frigör 80 % av den tiden får ni tillbaka cirka 260 timmar per år. Det motsvarar ungefär 156 000 kr i arbetstid. Granskning och svåra ärenden ligger kvar hos er.',
+    'Anta att kartläggningen kostar 25 000 kr, utvecklingen 60 000 kr och AI-tjänsten 1 000 kr i månaden. Med egen drift blir det 97 000 kr i externa kostnader för de första tolv månaderna. Lägg också till er egen tid för drift och införande.',
+    'Vad ni faktiskt tjänar beror på hur ni använder tiden, till exempel för att ta fler uppdrag eller minska övertiden. Vi räknar på era siffror innan ni bestämmer er.',
+  ],
+  en: [
+    'Take customer email as an example. Ten hours a week for 46 weeks adds up to 460 hours a year. At an internal cost of SEK 600 an hour, the team currently spends SEK 276,000 a year on this work.',
+    'Suppose sorting, drafting and logging replies take 70% of the time. If AI frees up 80% of that portion, you get back about 260 hours a year, worth roughly SEK 156,000 in staff time. Your team still reviews replies and handles exceptions.',
+    'Suppose the assessment costs SEK 25,000, development SEK 60,000 and the AI service SEK 1,000 per month. If you run it yourselves, external costs total SEK 97,000 for the first twelve months. Include your own setup and maintenance time as well.',
+    'The return depends on how you use those hours, for example to take on more work or reduce overtime. We use your figures before you decide.',
+  ],
+};
 
 export const prices: Record<Locale, PricesContent> = {
   sv: {
@@ -45,11 +61,8 @@ export const prices: Record<Locale, PricesContent> = {
     sections: [
       {
         heading: 'Vad som styr priset',
-        paragraphs: [
-          'Vad lösningen är värd för er. Lägger en person två timmar om dagen på ett flöde är det ungefär 440 timmar om året. Med 600 kr i timmen är flödet värt 264 000 kr om året.',
-          'Priset är en mindre del av det värdet, och skillnaden är er vinst. Antalet timmar jag lägger påverkar inte priset.',
-          'AI-tjänsterna kostar också pengar att köra, och den kostnaden ingår inte ovan. Jag mäter den under testet, så att ni vet den innan lösningen tar över.',
-        ],
+        paragraphs: pricingExample.sv,
+        guideLink: 'Så sätter jag ett värdebaserat pris',
       },
       {
         heading: 'Jämfört med timpris',
@@ -114,11 +127,8 @@ export const prices: Record<Locale, PricesContent> = {
     sections: [
       {
         heading: 'What sets the price',
-        paragraphs: [
-          'What the solution is worth to you. If a person spends two hours a day on a flow, that’s about 440 hours a year. At SEK 600 an hour the flow is worth SEK 264,000 a year.',
-          'The price is a smaller share of that value, and the difference is your gain. The hours I spend don’t affect the price.',
-          'AI services also cost money to run, and that cost isn’t included above. I measure it during the test, so you know it before the solution takes over.',
-        ],
+        paragraphs: pricingExample.en,
+        guideLink: 'How I set a value-based price',
       },
       {
         heading: 'Compared with an hourly rate',

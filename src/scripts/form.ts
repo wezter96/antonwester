@@ -1,3 +1,4 @@
+import { countConversion } from './lib/conversions';
 const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact]')) {
@@ -11,6 +12,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact
     status.textContent = text;
     status.dataset.state = state;
   };
+
+  const message = form.querySelector<HTMLTextAreaElement>('#contact-message');
+  message?.addEventListener('input', () => {
+    // Programmatically inserting an estimate can exceed the native typing limit.
+    message.setCustomValidity(message.value.length > message.maxLength
+      ? (document.documentElement.lang === 'sv' ? 'Korta ned meddelandet till 5 000 tecken.' : 'Shorten the message to 5,000 characters.')
+      : '');
+  });
 
   // the check loads on the first touch of the form, not with the page
   const box = form.querySelector<HTMLElement>('[data-turnstile]');
@@ -37,9 +46,9 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact
         const result = (await response.json()) as { success?: string | boolean };
         if (!response.ok || String(result.success) === 'false') throw new Error('Contact request failed.');
         form.reset();
-        const estimate = form.querySelector<HTMLInputElement>('input[name=estimate]');
-        if (estimate) estimate.value = '';
+        if (message) message.rows = 6;
         say(success, 'success');
+        void countConversion('contact-sent');
       } catch (err) {
         console.error('Contact form submission failed.', err);
         say(error, 'error');

@@ -25,6 +25,10 @@ for (const tool of document.querySelectorAll<HTMLElement>('[data-scan]')) {
   const live = out.closest<HTMLElement>('[aria-live]');
   const weeks = tool.querySelector<HTMLElement>('[data-weeks]')!;
   const send = tool.querySelector<HTMLAnchorElement>('[data-scan-send]')!;
+  const preview = tool.querySelector<HTMLElement>('[data-preview]')!;
+  const copy = tool.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const status = tool.querySelector<HTMLElement>('[data-copy-status]')!;
+  const summary = tool.querySelector<HTMLTextAreaElement>('[data-summary]')!;
   let fnIndex = 0;
   let steps = data.functions[0].steps.map((s) => ({ ...s }));
   let shown = hoursPerYear(Number(hours.value), steps);
@@ -61,6 +65,9 @@ for (const tool of document.querySelectorAll<HTMLElement>('[data-scan]')) {
     const h = Number(hours.value);
     if (hoursValue) hoursValue.textContent = String(h);
     const target = hoursPerYear(h, steps);
+    preview.textContent = `≈ ${formatHours(target, data.locale)}`;
+    status.textContent = '';
+    summary.hidden = true;
     weeks.textContent = fillTemplate(data.yearBack, { weeks: fullTimeWeeks(target) });
     cancelAnimationFrame(anim);
     if (reduce) {
@@ -86,9 +93,6 @@ for (const tool of document.querySelectorAll<HTMLElement>('[data-scan]')) {
     fnIndex = i;
     steps = data.functions[i].steps.map((s) => ({ ...s }));
     tool.querySelectorAll('[data-fn]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    // in the one-column layout the functions scroll sideways; keep the chosen one in the middle
-    const row = b.parentElement!;
-    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
     renderSteps(true);
     update();
   }));
@@ -101,19 +105,36 @@ for (const tool of document.querySelectorAll<HTMLElement>('[data-scan]')) {
   });
   hours.addEventListener('input', update);
 
-  send.setAttribute('href', '#contact');
+  const estimate = () => estimateMessage({
+    functionName: data.functions[fnIndex].name, steps, modeLabels: data.modes, hoursPerWeek: Number(hours.value),
+    hoursPerYear: hoursPerYear(Number(hours.value), steps), locale: data.locale, template: data.message,
+  });
+
+  copy.addEventListener('click', () => {
+    const message = estimate();
+    const manual = () => {
+      summary.value = message;
+      summary.hidden = false;
+      summary.select();
+      status.textContent = copy.dataset.manual ?? '';
+    };
+    if (!navigator.clipboard) return manual();
+    void navigator.clipboard.writeText(message).then(() => {
+      summary.hidden = true;
+      status.textContent = copy.dataset.copied ?? '';
+    }, manual);
+  });
+
+  let previous = '';
   send.addEventListener('click', () => {
-    const fn = data.functions[fnIndex];
-    const total = hoursPerYear(Number(hours.value), steps);
-    const message = estimateMessage({
-      functionName: fn.name, steps, modeLabels: data.modes, hoursPerWeek: Number(hours.value),
-      hoursPerYear: total, locale: data.locale, template: data.message,
-    });
-    const form = document.querySelector<HTMLFormElement>('form[data-contact]');
-    if (!form) return;
-    form.querySelector<HTMLTextAreaElement>('textarea[name=message]')!.value = message;
-    form.querySelector<HTMLInputElement>('input[name=estimate]')!.value = message;
-    const select = form.querySelector<HTMLSelectElement>('select[name=inquiry]');
-    if (select) select.selectedIndex = 0;
+    const field = document.querySelector<HTMLTextAreaElement>('#contact-message');
+    if (!field) return;
+    const message = estimate();
+    // Replace only our own unchanged text. Keep anything the visitor has written.
+    const draft = previous ? field.value.replace(previous, '').trimEnd() : field.value;
+    field.value = draft ? `${draft}\n\n${message}` : message;
+    previous = message;
+    field.rows = Math.max(6, field.value.split('\n').length + 2);
+    field.dispatchEvent(new Event('input'));
   });
 }

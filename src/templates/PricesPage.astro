@@ -36,6 +36,7 @@ const page: PageRef = { kind: 'prices' };
           <h2 class="sub">{s.heading}</h2>
           <div class="col">
             {s.paragraphs.map((p) => <p>{p}</p>)}
+            {s.guideLink && <p><a class="lnk" href={pathFor({ kind: 'guide', id: 'value-pricing' }, locale)}>{s.guideLink}</a></p>}
             {s.list && <ol>{s.list.map((li) => <li>{li}</li>)}</ol>}
           </div>
         </div>

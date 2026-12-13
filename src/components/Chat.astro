@@ -44,6 +44,7 @@ const data = JSON.stringify({ locale, topics: chatTopics(locale), email: site.em
     min-height: 52px; padding: 6px 18px 6px 6px; border: 0; border-radius: 999px; background: var(--fg); color: var(--ground);
     font-weight: 650; cursor: pointer; box-shadow: 0 8px 24px rgb(12 30 34 / .25); transition: transform .3s var(--ease-out);
   }
+  .launch[data-obscures-content]:not(:focus-visible) { display: none; }
   .launch .agent { background: var(--ground); }
   .launch:hover { transform: translateY(-2px); }
   .chat:has(.panel:not([hidden])) .launch { display: none; }
