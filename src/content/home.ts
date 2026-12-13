@@ -4,13 +4,12 @@ export const home: L10n<HomeContent> = {
   sv: {
     seo: {
       title: 'AI-konsult i Göteborg | Anton Wester',
-      description: 'AI-konsult i Göteborg. Jag bygger och sköter AI som sorterar kundmejl och föreslår svar som ni godkänner. Se priser eller boka ett gratis introsamtal.',
+      description: 'AI-konsult i Göteborg. Jag hjälper företag att automatisera arbete med AI, från första idé till färdig lösning. Se priser eller boka ett gratis samtal.',
     },
     h1Tail: 'AI-konsult i Göteborg.',
-    offer: 'Jag hittar det som tar tid i ert team och bygger AI som avlastar er. Den kan till exempel sortera kundmejl och föreslå svar som ni godkänner.',
-    profile: 'Jag är ingenjör från Chalmers och har lett utvecklingsteam på weapp. Jag bygger själv och sköter driften när ni är igång.',
-    freeCall: 'Boka ett gratis introsamtal',
-    pricingLink: 'Se priser och upplägg',
+    offer: 'Jag hjälper företag att automatisera arbete med AI. Från första idé till färdig lösning.',
+    callLabel: 'Boka ett samtal',
+    pricingLink: 'Se priser',
     exampleHeading: 'Från produkttext till godkänd översättning',
     example: 'I Copyset föreslår AI en översättning med hjälp av er ordlista och tidigare godkända texter. En kollega granskar förslaget och kan ändra ordval innan texten publiceras.',
     approach: [
@@ -63,13 +62,12 @@ export const home: L10n<HomeContent> = {
   en: {
     seo: {
       title: 'AI Consultant in Gothenburg | Anton Wester',
-      description: 'AI consultant in Gothenburg. I build and run AI that sorts customer emails and drafts replies for your team to approve. See pricing or book a free intro call.',
+      description: 'AI consultant in Gothenburg. I help businesses automate work with AI, from the first idea to a working solution. See pricing or book a free call.',
     },
     h1Tail: 'AI consultant in Gothenburg.',
-    offer: 'I find the tasks that take up your team’s time and build AI to help. It can sort customer emails and draft replies for your team to approve.',
-    profile: 'I studied computer engineering at Chalmers and led development teams at weapp. I build the software myself and keep it running for you.',
-    freeCall: 'Book a free intro call',
-    pricingLink: 'See pricing and options',
+    offer: 'I help businesses automate work with AI, from the first idea to a working solution.',
+    callLabel: 'Book a call',
+    pricingLink: 'See pricing',
     exampleHeading: 'From product copy to approved translation',
     example: 'In my product Copyset, AI drafts a translation using your glossary and previously approved translations. A teammate reviews the wording and can edit it before publication.',
     approach: [

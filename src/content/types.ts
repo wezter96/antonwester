@@ -121,8 +121,7 @@ export interface HomeContent {
   seo: Seo;
   h1Tail: string;
   offer: string;
-  profile: string;
-  freeCall: string;
+  callLabel: string;
   pricingLink: string;
   example: string;
   exampleHeading: string;
