@@ -24,7 +24,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
         'Det finns också gratis statistik, värderingar och guider till över 750 områden i Sverige.',
       ],
       how: [
-        'Tre appar i ett kodförråd: en webb i React 19 och TanStack Start, ett API i Hono och bakgrundsjobb för matchning, notiser och inläsning av bostäder.',
+        'Tre appar delar ett repository. Det innehåller en webb i React 19 och TanStack Start, ett API i Hono och bakgrundsjobb för matchning, notiser och inläsning av bostäder.',
         'Postgres med PostGIS, Redis och Stripe, på egna servrar med Docker. AI-agenter skriver mycket av koden, inom tydliga regler och kvalitetskontroller.',
       ],
       stack: ['React 19', 'TanStack Start', 'Hono', 'BullMQ', 'Postgres/PostGIS', 'Redis', 'Stripe', 'Cloudflare', 'Docker', 'Grafana'],
@@ -75,7 +75,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
         {
           heading: 'Hur AI-agenterna skriver koden',
           paragraphs: [
-            'Mycket av koden i SökHem skrivs av AI-agenter. Det fungerar för att reglerna står i kodförrådet och kontrolleras automatiskt. Agenterna gör fel ibland, och då är det kontrollerna som fångar felen.',
+            'Mycket av koden i SökHem skrivs av AI-agenter. Det fungerar för att reglerna finns i samma repository som koden och kontrolleras automatiskt. Agenterna gör fel ibland, och då är det kontrollerna som fångar felen.',
           ],
           list: [
             'Känsliga delar av koden får inte ändras utan en skriven plan.',
@@ -410,7 +410,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
         'Text, bilder och färger ändrar ni själva i en studio. Till sidan går det att lägga AI-chatt, bokning, betalning och en blogg som skrivs åt er.',
       ],
       how: [
-        'WebNu byggs i min mjukvarufabrik: ett kodförråd med 65 domäner där AI-agenter skriver mycket av koden. Varje ändring går igenom automatiska kontroller innan den når produktion, och vart och ett av de 282 kraven är kopplat till testet som visar att det håller.',
+        'WebNu byggs i min mjukvarufabrik. Där skriver AI-agenter mycket av koden i ett repository med 65 domäner. Varje ändring går igenom automatiska kontroller innan den når produktion, och vart och ett av de 282 kraven är kopplat till testet som visar att det håller.',
         'Studion är skriven i React med Effect och Postgres i botten. Sidor sparas som versioner, och bara den version som någon har granskat kan publiceras. Agenter får skriva utkast men aldrig publicera.',
       ],
       stack: ['Bun', 'Effect', 'TypeScript', 'React', 'TanStack Start', 'Postgres', 'MCP', 'Docker'],
@@ -439,7 +439,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
         {
           heading: 'Mjukvarufabriken',
           paragraphs: [
-            'WebNu byggs i min mjukvarufabrik, ett kodförråd där flera produkter delar samma grund. Koden ligger i sju lager, och varje lager får bara använda lagren under sig. Det kontrolleras vid varje ändring, så en grundläggande del kan aldrig börja bero på en app som bygger på den.',
+            'WebNu byggs i min mjukvarufabrik, ett repository där flera produkter delar samma grund. Koden ligger i sju lager, och varje lager får bara använda lagren under sig. Det kontrolleras vid varje ändring, så en grundläggande del kan aldrig börja bero på en app som bygger på den.',
             'Kraven står i klartext i egna filer, och vart och ett av de 282 kraven är kopplat till testet som visar att det håller. Vissa mått får bara bli bättre. Antalet lintvarningar är ett exempel: en ändring som lägger till fler stoppas.',
             'Ny kod går direkt till huvudgrenen genom samma kontroller varje gång: regler, lagergränser, krav, typer, lint, tester och databasens behörighetsregler. Det finns inga pull requests att vänta på, men inget kommer in innan kontrollerna är gröna.',
           ],
@@ -447,7 +447,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
         {
           heading: 'Agenter som ser vad en ändring påverkar',
           paragraphs: [
-            'I fabriken finns en karta över hela kodbasen: kodförråd, domäner, krav och hur de hänger ihop. Innan en agent ändrar något kan den se vad ändringen påverkar. Nya produkter skapas från samma mall och får grunden som versionerade paket, så en förbättring av grunden når alla produkter.',
+            'I fabriken finns en karta som visar vilka domäner och krav som hör till varje repository och hur de hänger ihop. Innan en agent ändrar något kan den se vad ändringen påverkar. Nya produkter skapas från samma mall och får grunden som versionerade paket, så en förbättring av grunden når alla produkter.',
             'Fält med känsliga uppgifter är märkta i koden och lagras krypterade med en nyckel per företag. Kontrollerna vid varje ändring ser till att ett fält som är märkt som känsligt också lagras krypterat. Tas ett företag bort raderas nyckeln, och då går uppgifterna inte längre att läsa.',
           ],
         },
@@ -641,7 +641,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
         {
           heading: 'Flera agenter utan krockar',
           paragraphs: [
-            'Varje uppgift får en egen kopia av kodförrådet i en egen katalog. Två agenter kan inte skriva över varandras filer, och krockar syns först när en ändring ska in i huvudgrenen, där de går att lösa. Agenter som delar katalog turas om med lås på filnivå.',
+            'För varje uppgift skapas en separat arbetskopia av projektets repository i en egen katalog. Två agenter kan inte skriva över varandras filer, och krockar syns först när en ändring ska in i huvudgrenen, där de går att lösa. Agenter som delar katalog turas om med lås på filnivå.',
             'En ny uppgift startar bara om datorn har kapacitet. Annars väntar den, så att inte allt blir långsamt. En katalog med osparat arbete tas aldrig bort automatiskt, eftersom den kan vara den enda kopian av en agents arbete.',
             'När en uppgift är klar läggs den ovanpå den senaste huvudgrenen, och kontrollerna körs igen innan den får komma in.',
           ],
@@ -800,7 +800,7 @@ export const cases: Record<CaseId, L10n<CaseContent>> = {
         {
           heading: 'Problemet',
           paragraphs: [
-            'I många produkter ligger texterna i filer i kodförrådet. Den som vill ändra en knapptext eller rätta en översättning behöver en utvecklare, och utvecklarna blir en flaskhals för något som inte är kod. Alternativet är ofta en molntjänst för översättning, och då ligger företagets texter hos någon annan.',
+            'I många produkter ligger texterna i filer i samma repository som koden. Den som vill ändra en knapptext eller rätta en översättning behöver en utvecklare, och utvecklarna blir en flaskhals för något som inte är kod. Alternativet är ofta en molntjänst för översättning, och då ligger företagets texter hos någon annan.',
             'Copyset ger texterna ett eget hem på er egen server. Produktteamet skriver och granskar i en studio, utvecklarna hämtar färdiga paket och AI gör grovjobbet med första utkastet.',
           ],
         },

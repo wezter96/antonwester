@@ -216,7 +216,7 @@ export const services: Record<ServiceId, L10n<ServiceContent>> = {
           heading: 'I er stack',
           paragraphs: [
             'Jag bygger i den teknik ni redan har när det är rimligt, eller i en lätt och modern stack med TypeScript, Node eller Bun och Postgres när ni börjar från noll. Språkmodellerna väljs efter uppgiften: ibland en stor modell från Anthropic eller OpenAI, ibland en mindre öppen modell som kan köras på er egen server. Räcker inte en färdig modell kan jag träna och finjustera en öppen modell med er egen data.',
-            'Koden är er från första dagen. Den ligger i ert repo, är dokumenterad och går att ta över av ert team eller av en annan leverantör om ni vill.',
+            'Koden är er från första dagen. Den ligger i ert repository, är dokumenterad och går att ta över av ert team eller av en annan leverantör om ni vill.',
           ],
         },
         {
@@ -361,7 +361,7 @@ export const services: Record<ServiceId, L10n<ServiceContent>> = {
           heading: 'Vad ni får när agenten är klar',
           paragraphs: ['Agenten är er, och allt runt den följer med.'],
           list: [
-            'Agenten, i ert kodförråd och er från första dagen.',
+            'Ni äger agenten från första dagen och har koden i ert eget repository.',
             'Riktiga testfall från er verksamhet som körs vid varje ändring.',
             'En logg över varje steg agenten tar och vad det kostade.',
             'En lista över vad agenten får göra själv och vad som kräver ett ja från en människa.',

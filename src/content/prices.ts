@@ -76,7 +76,7 @@ export const prices: Record<Locale, PricesContent> = {
         heading: 'Vad som ingår i ett steg',
         paragraphs: ['Det fasta priset gäller ett avgränsat steg med ett tydligt resultat. I ett byggsteg ingår det här.'],
         list: [
-          'Koden, i ert kodförråd och er från första dagen.',
+          'Ni äger koden från första dagen och har den i ert eget repository.',
           'Tester mot riktiga exempel från er verksamhet.',
           'Loggar över vad lösningen gör, och gränser för vad den får göra själv.',
           'En mätning av vad AI-tjänsten kostar att köra vid er volym.',
