@@ -1,0 +1,13 @@
+{
+	"name": "booking-journeys",
+	"private": true,
+	"scripts": {
+		"test:e2e": "bun --bun spana test --reporter json",
+		"ui": "bun --bun spana test --ui",
+		"browser:install": "playwright-core install --with-deps chromium-headless-shell"
+	},
+	"devDependencies": {
+		"playwright-core": "1.65.1",
+		"spana-test": "0.41.0"
+	}
+}
