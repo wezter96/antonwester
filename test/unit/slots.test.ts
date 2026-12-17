@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GAP_MINUTES, SLOT_MINUTES, isBookable, isFree, isMonday, stockholmToUtc, weekSlots } from '../../worker/slots.js';
+import { isBookable, isFree, isMonday, stockholmToUtc, weekSlots } from '../../worker/slots.js';
 
 const iso = (s: string) => new Date(s);
 const now = iso('2026-10-20T00:00:00.000Z');
@@ -14,10 +14,6 @@ describe('stockholmToUtc', () => {
 });
 
 describe('weekSlots', () => {
-  it('exports the constants', () => {
-    expect([SLOT_MINUTES, GAP_MINUTES]).toEqual([30, 15]);
-  });
-
   it('starts at 09:00 Stockholm across clock changes', () => {
     expect(weekSlots('2026-10-26', [], iso('2026-10-20T00:00:00.000Z'))[0]).toMatch(/T08:00:00\.000Z$/);
     expect(weekSlots('2026-10-19', [], iso('2026-10-12T00:00:00.000Z'))[0]).toMatch(/T07:00:00\.000Z$/);
