@@ -11,17 +11,6 @@ if (root && dataEl) {
   const { locale, topics, email, t } = JSON.parse(dataEl.textContent ?? '{}') as ChatData;
   const launch = root.querySelector<HTMLButtonElement>('[data-chat-open]')!;
   const panel = root.querySelector<HTMLElement>('.panel')!;
-  // Keep the floating control off the calculator, form and customer logos.
-  const visible = new Set<Element>();
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
-    }
-    launch.toggleAttribute('data-obscures-content', visible.size > 0);
-  });
-  document.querySelectorAll('#scan, #contact, .axis, .faq').forEach((el) => observer.observe(el));
-
   const log = root.querySelector<HTMLElement>('[data-chat-log]')!;
   const form = root.querySelector<HTMLFormElement>('[data-chat-form]')!;
   const input = form.querySelector('input')!;
