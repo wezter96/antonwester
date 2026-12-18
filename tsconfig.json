@@ -13,5 +13,5 @@
     "sourceMap": true
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist", "e2e"]
 }
