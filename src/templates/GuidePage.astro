@@ -84,8 +84,8 @@ const sectionId = (i: number) => `section-${i + 1}`;
                     ['opus-low', 'Opus 5.5 Low', locale === 'sv' ? 'Molnet' : 'Cloud'],
                   ].map(([file, model, where]) => (
                     <figure>
-                      <a href={`/lab/${file}.jpg`}>
-                        <img src={`/lab/${file}.jpg`} width="900" height="522"
+                      <a href={`/lab/${file}.jpg${file === 'opus-low' ? '?v=f8ba8738' : ''}`}>
+                        <img src={`/lab/${file}.jpg${file === 'opus-low' ? '?v=f8ba8738' : ''}`} width="900" height="522"
                           alt={model + (locale === 'sv' ? ' – fyr och segelbåt i solnedgången' : ' – lighthouse and sailboat at sunset')} />
                       </a>
                       <figcaption><strong>{model}</strong> · {where}</figcaption>
