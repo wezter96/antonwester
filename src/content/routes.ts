@@ -9,7 +9,7 @@ export type ServiceId = (typeof SERVICE_IDS)[number];
 export const CASE_IDS = ['openaudit', 'sokhem', 'webnu', 'wez', 'copyset'] as const;
 export type CaseId = (typeof CASE_IDS)[number];
 
-export const GUIDE_IDS = ['mcp-server', 'ai-agents', 'rag', 'local-ai', 'ai-automation', 'ai-evaluation', 'value-pricing'] as const;
+export const GUIDE_IDS = ['rtx5090', 'lighthouse', 'mcp-server', 'ai-agents', 'rag', 'local-ai', 'ai-automation', 'ai-evaluation', 'value-pricing'] as const;
 export type GuideId = (typeof GUIDE_IDS)[number];
 
 export const CITY_IDS = [
@@ -44,6 +44,8 @@ export const GUIDE_SLUGS: Record<GuideId, Record<Locale, string>> = {
   'mcp-server': { sv: 'bygg-en-mcp-server', en: 'build-an-mcp-server' },
   'ai-agents': { sv: 'ai-agenter-som-fungerar', en: 'ai-agents-that-work' },
   rag: { sv: 'ai-som-svarar-ur-dokument', en: 'ai-answers-from-documents' },
+  rtx5090: { sv: 'rtx-5090-lokala-ai-modeller', en: 'rtx-5090-local-ai-benchmarks' },
+  lighthouse: { sv: 'lokal-ai-mot-molnet-threejs', en: 'local-vs-cloud-threejs' },
   'local-ai': { sv: 'lokala-ai-modeller', en: 'local-ai-models' },
   'ai-automation': { sv: 'automatisera-rutiner-med-ai', en: 'automate-routine-work-with-ai' },
   'ai-evaluation': { sv: 'testa-ai-innan-produktion', en: 'test-ai-before-production' },

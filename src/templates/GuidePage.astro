@@ -52,7 +52,42 @@ const sectionId = (i: number) => `section-${i + 1}`;
           {g.sections.map((section, i) => (
             <section id={sectionId(i)} class="section">
               <h2 class="sub">{section.heading}</h2>
+              {i === 1 && id === 'lighthouse' && (
+                <div class="nano-pair">
+                  {(['low', 'max'] as const).map(level => (
+                    <figure>
+                      <a href={`/lab/nano-${level}.jpg`}>
+                        <img src={`/lab/nano-${level}.jpg`} width="900" height="522" loading="lazy"
+                          alt={level === 'low'
+                            ? (locale === 'en' ? 'Nano Low with a sailboat on the right' : 'Nano Low med en segelbåt till höger')
+                            : (locale === 'en' ? 'Nano Max with dark peaks and no visible boat' : 'Nano Max med mörka berg och ingen synlig båt')} />
+                      </a>
+                      <figcaption>{level === 'low' ? 'Nano Low' : 'Nano Max'} · {locale === 'en' ? 'original opening frame' : 'ursprunglig startbild'}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
               {section.paragraphs.map((p) => <p>{p}</p>)}
+              {i === 0 && id === 'rtx5090' && (
+                <div style="overflow:auto">
+                  <table style="width:100%;text-align:left;font-variant-numeric:tabular-nums">
+                    <caption>{locale === 'en' ? 'Python · total tokens/s by client count' : 'Python · totalt antal token/s per klientantal'}</caption>
+                    <thead><tr><th>Modell / Model</th><th>1</th><th>4</th><th>{locale === 'en' ? 'Pass (1 / 4)' : 'Godkända (1 / 4)'}</th></tr></thead>
+                    <tbody>{[
+                      ['Qwen 4 Abliterated NVFP4','393.4','530.4','10/12 · 11/12'],
+                      ['Nano Uncensored MXFP4','325.8','331.5','12/12 · 12/12'],
+                      ['Nano MXFP4','322.1','322.1','12/12 · 12/12'],
+                      ['SuperMuse Q4_K_M','72.9','184.7','12/12 · 12/12'],
+                    ].map(([model, ...cells]) => <tr><th scope="row">{model}</th>{cells.map(v => <td style="padding:0.5rem">{locale === 'sv' ? v.replace('.', ',') : v}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+              )}
+              {i === 0 && id === 'lighthouse' && (
+                <figure style="margin:1rem 0">
+                  <img src="/lab/lighthouse.jpg" width="900" height="522" alt={locale === 'en' ? 'Qwen 4 XHigh lighthouse and sailboat at sunset' : 'Fyr och segelbåt i solnedgången från Qwen 4 XHigh'} style="width:100%;height:auto"/>
+                  <figcaption>Qwen 4 XHigh · <a href="/lab/Lighthouse-Interactive.zip" download>{locale === 'en' ? 'Original comparison' : 'Ursprunglig jämförelse'}</a> · <a href="/lab/Lighthouse-Edited.zip" download>{locale === 'en' ? 'Edited version' : 'Bearbetad version'}</a> (ZIP)</figcaption>
+                </figure>
+              )}
               {section.list && <ul>{section.list.map((item) => <li>{item}</li>)}</ul>}
               {section.steps && <ol class="steps">{section.steps.map((step) => <li>{step}</li>)}</ol>}
               {section.code && (
@@ -109,6 +144,11 @@ const sectionId = (i: number) => `section-${i + 1}`;
 </script>
 
 <style>
+  .nano-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 16rem),1fr)); gap:1rem; margin-bottom:1.5rem; }
+  .nano-pair figure { margin:0; }
+  .nano-pair img { display:block; width:100%; height:auto; }
+  .nano-pair figcaption { margin-top:.5rem; font-size:.875rem; }
+  .body { min-width:0; }
   .article { padding: var(--section) var(--margin); }
   .side { grid-column: 1 / 4; align-self: start; display: grid; gap: 4px; position: sticky; top: 112px; }
   .meta { color: var(--soft); font-size: .875rem; }

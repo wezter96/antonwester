@@ -95,7 +95,7 @@ export const localAi: L10n<GuideContent> = {
       },
     ],
     relatedServices: ['operations', 'development'],
-    relatedGuides: ['rag', 'ai-evaluation'],
+    relatedGuides: ['rtx5090', 'lighthouse', 'rag', 'ai-evaluation'],
   },
   en: {
     id: 'local-ai',
@@ -191,6 +191,6 @@ export const localAi: L10n<GuideContent> = {
       },
     ],
     relatedServices: ['operations', 'development'],
-    relatedGuides: ['rag', 'ai-evaluation'],
+    relatedGuides: ['rtx5090', 'lighthouse', 'rag', 'ai-evaluation'],
   },
 };

@@ -1,3 +1,4 @@
+import { rtx5090, lighthouse } from './guides/lab';
 import { GUIDE_IDS, GUIDE_SLUGS, type GuideId, type Locale } from './routes';
 import type { GuideContent, GuideUi, L10n } from './types';
 import { aiAgents } from './guides/ai-agents';
@@ -58,6 +59,7 @@ export const guideUi: L10n<GuideUi> = {
 };
 
 export const guides: Record<GuideId, L10n<GuideContent>> = {
+  rtx5090, lighthouse,
   'mcp-server': mcpServer,
   'ai-agents': aiAgents,
   rag,
