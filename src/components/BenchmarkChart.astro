@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../content/routes';
+const { locale } = Astro.props as {locale: Locale};
+const sv = locale === 'sv';
+const fmt = new Intl.NumberFormat(sv ? 'sv-SE' : 'en-GB',{minimumFractionDigits:1});
+const rows = [
+  ['Qwen 4 Abliterated',393.4,530.4,10,11],
+  ['Nano Uncensored',325.8,331.5,12,12],
+  ['Nano Original',322.1,322.1,12,12],
+  ['SuperMuse',72.9,184.7,12,12],
+] as const;
+---
+<figure>
+  <svg viewBox="0 0 640 504" role="img" aria-labelledby="speed-title speed-desc">
+    <title id="speed-title">{sv ? 'Kodgenerering på RTX 5090' : 'Code generation on RTX 5090'}</title>
+    <desc id="speed-desc">{sv ? 'Total hastighet för en och fyra klienter. Alla värden finns i tabellen nedan.' : 'Aggregate speed for one and four clients. Values in the table below.'}</desc>
+    <rect width="640" height="504" rx="18" fill="#091827"/>
+    <g fill="#f3f7fa" font-family="system-ui, sans-serif" font-size="18">
+      <text x="24" y="41" font-weight="700" font-size="26">RTX 5090 · {sv ? '12 Pythonuppgifter' : '12 Python tasks'}</text>
+      <circle cx="32" cy="76" r="7" fill="#65ebc5"/><text x="48" y="82">{sv ? '1 klient' : '1 client'}</text>
+      <circle cx="171" cy="76" r="7" fill="#8dbdff"/><text x="187" y="82">{sv ? '4 klienter' : '4 clients'}</text>
+      <text x="616" y="82" text-anchor="end">{sv ? 'Totalt token/s' : 'Total tokens/s'}</text>
+      {rows.map(([name,one,four,solo,parallel],i) => (
+        <g transform={`translate(24 ${122+i*93})`}>
+          <text font-weight="700">{name}</text>
+          <text x="592" text-anchor="end" fill="#cad9ea">{sv ? 'Godkända' : 'Passed'} {solo}/12 · {parallel}/12</text>
+          {[one,four].map((rate,j) => <g transform={`translate(0 ${12+j*25})`}>
+            <rect width={rate*0.94} height="16" rx="4" fill={j ? '#8dbdff' : '#65ebc5'}/>
+            <text x={rate*0.94+10} y="15">{fmt.format(rate)}</text>
+          </g>)}
+        </g>
+      ))}
+      <text x="24" y="482" fill="#cad9ea" font-size="16">{sv ? 'Nano köade fyra klienter på en körplats.' : 'Nano queued four clients on one slot.'}</text>
+    </g>
+  </svg>
+</figure>
+<style>figure{margin:1.5rem 0}svg{display:block;width:100%;height:auto}</style>

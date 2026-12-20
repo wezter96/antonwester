@@ -1,4 +1,5 @@
 ---
+import BenchmarkChart from '../components/BenchmarkChart.astro';
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Faq from '../components/Faq.astro';
@@ -75,6 +76,23 @@ const sectionId = (i: number) => `section-${i + 1}`;
                   ))}
                 </div>
               )}
+              {i === 0 && id === 'rtx5090' && <BenchmarkChart locale={locale} />}
+              {i === 0 && id === 'lighthouse' && (
+                <div class="nano-pair">
+                  {[
+                    ['lighthouse', 'Qwen 4 XHigh', locale === 'sv' ? 'Lokal' : 'Local'],
+                    ['opus-low', 'Opus 5.5 Low', locale === 'sv' ? 'Molnet' : 'Cloud'],
+                  ].map(([file, model, where]) => (
+                    <figure>
+                      <a href={`/lab/${file}.jpg`}>
+                        <img src={`/lab/${file}.jpg`} width="900" height="522"
+                          alt={model + (locale === 'sv' ? ' – fyr och segelbåt i solnedgången' : ' – lighthouse and sailboat at sunset')} />
+                      </a>
+                      <figcaption><strong>{model}</strong> · {where}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
               {section.paragraphs.map((p) => <p>{p}</p>)}
               {i === 0 && id === 'rtx5090' && (
                 <div style="overflow:auto">
@@ -92,8 +110,8 @@ const sectionId = (i: number) => `section-${i + 1}`;
               )}
               {i === 0 && id === 'lighthouse' && (
                 <figure style="margin:1rem 0">
-                  <img src="/lab/lighthouse.jpg" width="900" height="522" alt={locale === 'en' ? 'Qwen 4 XHigh lighthouse and sailboat at sunset' : 'Fyr och segelbåt i solnedgången från Qwen 4 XHigh'} style="width:100%;height:auto"/>
-                  <figcaption>Qwen 4 XHigh · <a href="/lab/Lighthouse-Interactive.zip" download>{locale === 'en' ? 'Original comparison' : 'Ursprunglig jämförelse'}</a> · <a href="/lab/Lighthouse-Edited.zip" download>{locale === 'en' ? 'Edited version' : 'Bearbetad version'}</a> (ZIP)</figcaption>
+                  <video controls playsinline preload="none" width="720" height="1280" poster="/lab/orbit-cover.jpg" style="display:block;width:min(100%,24rem);height:auto;margin:1.5rem auto 1rem" src="/lab/lighthouse.mp4" aria-label={locale === 'sv' ? 'Fyra lokala modeller jämförs med fyra molnmodeller i tre bildrutor' : 'Four local models compared with four cloud models in three panels'}></video>
+                  <figcaption>{locale === 'sv' ? 'Hela filmen · 36,5 sekunder · utan ljud. ' : 'Full video · 36.5 seconds · silent. '}<a href="/lab/Lighthouse-Interactive.zip" download>{locale === 'en' ? 'Original comparison' : 'Ursprunglig jämförelse'}</a> · <a href="/lab/Lighthouse-Edited.zip" download>{locale === 'en' ? 'Edited version' : 'Bearbetad version'}</a> (ZIP)</figcaption>
                 </figure>
               )}
               {section.list && <ul>{section.list.map((item) => <li>{item}</li>)}</ul>}
