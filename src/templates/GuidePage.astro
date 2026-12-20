@@ -33,7 +33,15 @@ const sectionId = (i: number) => `section-${i + 1}`;
       <div class="grid">
         <aside class="side">
           <p class="meta">{t.by}</p>
-          <p class="meta"><span>{t.published}</span> <time datetime={g.published}>{date.format(new Date(`${g.published}T12:00:00Z`))}</time></p>
+          {id === 'rtx5090' && (
+            <p class="meta">
+              <a href="https://www.linkedin.com/posts/anton-wester_aiengineering-localllm-qwen4-activity-7535394976160100353-zBn9">
+                {locale === 'sv' ? 'Först publicerad på LinkedIn' : 'First published on LinkedIn'}
+              </a>{' '}
+              <time datetime="2026-12-06">{date.format(new Date('2026-12-06T12:00:00Z'))}</time>
+            </p>
+          )}
+          <p class="meta"><span>{id === 'rtx5090' ? (locale === 'sv' ? 'Utökad webbversion' : 'Expanded web edition') : t.published}</span> <time datetime={g.published}>{date.format(new Date(`${g.published}T12:00:00Z`))}</time></p>
           {g.updated && (
             <p class="meta"><span>{t.updated}</span> <time datetime={g.updated}>{date.format(new Date(`${g.updated}T12:00:00Z`))}</time></p>
           )}
