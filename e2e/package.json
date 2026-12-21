@@ -7,7 +7,7 @@
 		"browser:install": "playwright-core install --with-deps chromium-headless-shell"
 	},
 	"devDependencies": {
-		"playwright-core": "1.65.1",
+		"playwright-core": "1.66.1",
 		"spana-test": "0.41.0"
 	}
 }
