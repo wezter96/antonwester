@@ -1,4 +1,4 @@
-import { blood, BLOODHOOK_REPO } from '../content/blood';
+import { blood, BLOODHOOK_REPO, BLOODVER_REPO } from '../content/blood';
 import { cases } from '../content/cases';
 import { cities } from '../content/cities';
 import { guides, guideUi } from '../content/guides';
@@ -210,6 +210,10 @@ export function headForBlood(l: Locale): HeadProps {
     {
       '@context': CTX, '@type': 'SoftwareSourceCode', '@id': `${url}#bloodhook`, name: 'bloodhook', description: c.projects[0].paragraphs[0],
       codeRepository: BLOODHOOK_REPO, programmingLanguage: 'Blood', license: 'https://opensource.org/licenses/MIT', author: { '@id': PERSON },
+    },
+    {
+      '@context': CTX, '@type': 'SoftwareSourceCode', '@id': `${url}#bloodver`, name: 'bloodver', description: c.projects[1].paragraphs[0],
+      codeRepository: BLOODVER_REPO, programmingLanguage: 'Blood', author: { '@id': PERSON },
     },
     faqLd(url, c.faq),
   ]);

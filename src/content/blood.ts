@@ -2,6 +2,7 @@ import type { Faq, L10n } from './types';
 
 export const BLOOD_REPO = 'https://github.com/anomalyco/blood';
 export const BLOODHOOK_REPO = 'https://github.com/wezter96/bloodhook';
+export const BLOODVER_REPO = 'https://github.com/wezter96/bloodver';
 
 interface BloodProject { name: string; status: string; paragraphs: string[]; link?: { href: string; label: string } }
 export interface BloodContent {
@@ -14,6 +15,7 @@ export interface BloodContent {
   projectsHeading: string;
   projects: BloodProject[];
   bench: { imageAlt: string; caption: string; columns: string[]; rows: string[][]; note: string };
+  verBench: { label: string; imageAlt: string; note: string };
   code: { caption: string };
   help: { heading: string; intro: string; list: string[] };
   fit: { heading: string; paragraphs: string[] };
@@ -61,6 +63,12 @@ export const blood: L10n<BloodContent> = {
         link: { href: BLOODHOOK_REPO, label: 'Se koden för bloodhook' },
       },
       {
+        name: 'bloodver',
+        status: 'Publik kod, alpha',
+        paragraphs: ['bloodver är ett kommandoradsverktyg som kontrollerar versionsnummer enligt SemVer, till exempel att en ny releasetagg i CI är högre än den förra. Det är byggt i Blood på språkets eget semver-paket och körs på Mac med Apple silicon.'],
+        link: { href: BLOODVER_REPO, label: 'Se koden för bloodver' },
+      },
+      {
         name: 'WebGPU i Blood',
         status: 'Privat',
         paragraphs: ['En egen WebGPU-fork byggd i Blood. Koden är inte publik, men jag berättar gärna om arbetet i ett samtal.'],
@@ -82,6 +90,11 @@ export const blood: L10n<BloodContent> = {
         ['CPU-tid för samma commit', '32,1 ms', '51,3 ms', '55,5 ms', '46,0 ms'],
       ],
       note: 'Mätt på en Ryzen 5 5600X med Ubuntu. Jobben gör nästan ingenting, så siffrorna gäller hookverktyget och inte era linters. En del av vinsten kommer från färre Git-anrop och inte från språket. Skript och rådata finns i repositoryt.',
+    },
+    verBench: {
+      label: 'bloodver jämfört med semver',
+      imageAlt: 'Stapeldiagram: bloodver validerar en version på 3,90 ms mot 60,93 ms för semver, och kontrollerar en releasetagg på 3,05 ms mot 52,40 ms.',
+      note: 'Tiderna gäller hela kommandot. semver startar Node varje gång, och det är en stor del av skillnaden. Siffrorna säger inget om hur snabbt semver är som bibliotek i ett program som redan körs. Diagrammet visar den andra av två körningar. Över båda tog bloodver 3,05 till 6,49 ms och semver 52,40 till 112,30 ms.',
     },
     code: { caption: 'Blood-kod ur bloodhook: slå ihop miljövariabler' },
     help: {
@@ -150,6 +163,12 @@ export const blood: L10n<BloodContent> = {
         link: { href: BLOODHOOK_REPO, label: 'See the bloodhook code' },
       },
       {
+        name: 'bloodver',
+        status: 'Public code, alpha',
+        paragraphs: ['bloodver is a command-line tool that checks SemVer version numbers, for example that a new release tag in CI is higher than the last one. It’s built in Blood on the language’s own semver package and runs on Macs with Apple silicon.'],
+        link: { href: BLOODVER_REPO, label: 'See the bloodver code' },
+      },
+      {
         name: 'WebGPU in Blood',
         status: 'Private',
         paragraphs: ['My own WebGPU fork, built in Blood. The code isn’t public, but I’m happy to talk about the work on a call.'],
@@ -171,6 +190,11 @@ export const blood: L10n<BloodContent> = {
         ['CPU time for that commit', '32.1 ms', '51.3 ms', '55.5 ms', '46.0 ms'],
       ],
       note: 'Measured on a Ryzen 5 5600X running Ubuntu. The jobs do almost nothing, so the numbers cover the hook tool and not your linters. Part of the gain comes from fewer Git calls and not from the language. The script and raw data are in the repository.',
+    },
+    verBench: {
+      label: 'bloodver compared with semver',
+      imageAlt: 'Bar chart: bloodver validates a version in 3.90 ms versus 60.93 ms for semver, and checks a release tag in 3.05 ms versus 52.40 ms.',
+      note: 'The times cover the whole command. semver starts Node every time, and that’s a large part of the difference. The numbers say nothing about how fast semver is as a library in a program that’s already running. The chart shows the second of two runs. Across both, bloodver took 3.05 to 6.49 ms and semver 52.40 to 112.30 ms.',
     },
     code: { caption: 'Blood code from bloodhook: merging environment variables' },
     help: {
