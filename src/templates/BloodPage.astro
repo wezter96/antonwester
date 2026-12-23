@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import PageHero from '../components/PageHero.astro';
+import { blood, bloodSample, BLOOD_REPO } from '../content/blood';
+import { pathFor, type Locale, type PageRef } from '../content/routes';
+import { headForBlood } from '../lib/seo';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = blood[locale];
+const page: PageRef = { kind: 'blood' };
+---
+<Base head={headForBlood(locale)}>
+  <Nav locale={locale} page={page} />
+  <main id="main">
+    <PageHero locale={locale} h1={c.h1} promise={c.promise} intro={c.intro} />
+    <section class="copy" data-ground="fog2">
+      <h2 class="head">{c.projectsHeading}</h2>
+      {c.projects.map((p) => (
+        <div class="block grid">
+          <div class="side"><h3 class="sub">{p.name}</h3><p class="status">{p.status}</p></div>
+          <div class="col">
+            {p.paragraphs.map((x) => <p>{x}</p>)}
+            {p.link && <p><a class="lnk" href={p.link.href} rel="noopener">{p.link.label}</a></p>}
+          </div>
+        </div>
+      ))}
+      <div class="wide">
+        <div class="scroll" tabindex="0" role="region" aria-label={c.bench.caption}>
+          <table>
+            <caption>{c.bench.caption}</caption>
+            <thead><tr>{c.bench.columns.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{c.bench.rows.map(([name, ...cells]) => <tr><th scope="row">{name}</th>{cells.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p class="note">{c.bench.note}</p>
+      </div>
+      <figure class="code wide">
+        <figcaption>{c.code.caption}</figcaption>
+        <pre tabindex="0"><code>{bloodSample}</code></pre>
+      </figure>
+    </section>
+    <section class="copy" data-ground="fog">
+      <div class="block grid">
+        <h2 class="sub side">{c.about.heading}</h2>
+        <div class="col">
+          {c.about.paragraphs.map((p) => <p>{p}</p>)}
+          <p><a class="lnk" href={BLOOD_REPO} rel="noopener">{c.about.link}</a></p>
+        </div>
+      </div>
+      <div class="block grid">
+        <h2 class="sub side">{c.help.heading}</h2>
+        <div class="col"><p>{c.help.intro}</p><ul>{c.help.list.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <div class="block grid">
+        <h2 class="sub side">{c.fit.heading}</h2>
+        <div class="col">{c.fit.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div class="block grid">
+        <h2 class="sub side">{c.start.heading}</h2>
+        <div class="col">
+          {c.start.paragraphs.map((p) => <p>{p}</p>)}
+          <p><a class="lnk" href={pathFor({ kind: 'service', id: 'development' }, locale)}>{c.start.development}</a></p>
+          <p><a class="lnk" href={pathFor({ kind: 'prices' }, locale)}>{c.start.prices}</a></p>
+        </div>
+      </div>
+    </section>
+    <Faq id="faq" heading={c.faqHeading} items={c.faq} />
+    <Contact locale={locale} inquiry={locale === 'sv' ? 'Annat' : 'Other'} />
+  </main>
+  <Footer locale={locale} page={page} />
+</Base>
+
+<style>
+  .copy { padding: var(--section) var(--margin); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); }
+  .block { row-gap: 20px; align-items: start; }
+  .side { grid-column: 1 / 4; }
+  .status { margin-top: 8px; color: var(--soft); }
+  .col { grid-column: 4 / 11; max-width: 62ch; display: grid; gap: 1em; }
+  .col ul { margin: 0; padding-left: 1.2em; }
+  .wide { max-width: 72rem; min-width: 0; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 12px; }
+  th, td { padding: 12px 16px 12px 0; text-align: right; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  th:first-child { text-align: left; }
+  tbody th { font-weight: 400; }
+  td:nth-child(2) { font-weight: 700; }
+  .note { margin-top: 16px; max-width: 62ch; color: var(--soft); }
+  .code { margin: 0; background: var(--ink); color: var(--fog); border: 1px solid color-mix(in srgb, var(--fog) 18%, transparent); }
+  .code figcaption { padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--fog) 18%, transparent); color: var(--muted-ink); font-size: .8125rem; }
+  .code pre { margin: 0; padding: 18px 16px; overflow-x: auto; }
+  .code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8125rem; line-height: 1.6; white-space: pre; }
+  @media (max-width: 900px) { .side, .col { grid-column: 1 / -1; } }
+</style>

@@ -1,3 +1,4 @@
+import { blood } from '../content/blood';
 import { cases } from '../content/cases';
 import { guides } from '../content/guides';
 import { home } from '../content/home';
@@ -16,6 +17,7 @@ export function GET() {
     '## Services',
     '',
     ...SERVICE_IDS.map((id) => `- [${services[id].sv.name}](${urlFor({ kind: 'service', id }, 'sv')}) / [${services[id].en.name}](${urlFor({ kind: 'service', id }, 'en')}): ${services[id].en.seo.description}`),
+    `- [${blood.sv.name}](${urlFor({ kind: 'blood' }, 'sv')}) / [${blood.en.name}](${urlFor({ kind: 'blood' }, 'en')}): ${blood.en.seo.description}`,
     '',
     '## Guides',
     '',

@@ -23,6 +23,7 @@ export type PageRef =
   | { kind: 'privacy' }
   | { kind: 'about' }
   | { kind: 'prices' }
+  | { kind: 'blood' }
   | { kind: 'guideIndex' }
   | { kind: 'service'; id: ServiceId }
   | { kind: 'case'; id: CaseId }
@@ -64,6 +65,9 @@ export function pathFor(page: PageRef, locale: Locale): string {
       return locale === 'sv' ? '/sv/om/' : '/en/about/';
     case 'prices':
       return locale === 'sv' ? '/sv/priser/' : '/en/prices/';
+    case 'blood':
+      // the short address is the Swedish page
+      return locale === 'sv' ? '/blood/' : '/en/blood/';
     case 'guideIndex':
       return locale === 'sv' ? '/sv/guide/' : '/en/guide/';
     case 'service':
@@ -101,6 +105,7 @@ export function allPages(): PageRef[] {
     { kind: 'privacy' },
     { kind: 'about' },
     { kind: 'prices' },
+    { kind: 'blood' },
     { kind: 'guideIndex' },
     ...SERVICE_IDS.map((id): PageRef => ({ kind: 'service', id })),
     ...CASE_IDS.map((id): PageRef => ({ kind: 'case', id })),
@@ -118,6 +123,7 @@ export function slugPages(locale: Locale): Array<{ slug: string; page: SlugPage 
 
 export const LEGACY_REDIRECTS: Record<string, string> = {
   '/sv/': '/',
+  '/sv/blood/': '/blood/',
   '/sv/case/lingo/': '/sv/case/copyset/',
   '/en/case/lingo/': '/en/case/copyset/',
   ...Object.fromEntries(CITY_IDS.map((id) => [`/${id}/`, `/sv/${id}/`])),

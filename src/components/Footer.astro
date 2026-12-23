@@ -1,5 +1,6 @@
 ---
 import Monument from './Monument.astro';
+import { blood } from '../content/blood';
 import { cities } from '../content/cities';
 import { home } from '../content/home';
 import { CITY_IDS, SERVICE_IDS, otherLocale, pathFor, type Locale, type PageRef } from '../content/routes';
@@ -16,7 +17,7 @@ const other = otherLocale(locale);
   <div class="cols">
     <nav aria-label={t.footer.services}>
       <p class="h">{t.footer.services}</p>
-      <ul>{SERVICE_IDS.map((id) => <li><a href={pathFor({ kind: 'service', id }, locale)}>{services[id][locale].name}</a></li>)}</ul>
+      <ul>{SERVICE_IDS.map((id) => <li><a href={pathFor({ kind: 'service', id }, locale)}>{services[id][locale].name}</a></li>)}<li><a href={pathFor({ kind: 'blood' }, locale)}>{blood[locale].name}</a></li></ul>
     </nav>
     <nav aria-label={t.footer.cities}>
       <p class="h">{t.footer.cities}</p>

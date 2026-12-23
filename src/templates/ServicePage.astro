@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import PageHero from '../components/PageHero.astro';
 import Scan from '../components/Scan.astro';
+import { blood } from '../content/blood';
 import { guides } from '../content/guides';
 import { pathFor, type GuideId, type Locale, type PageRef, type ServiceId } from '../content/routes';
 import { services } from '../content/services';
@@ -64,7 +65,7 @@ const inquiry = t.contact.inquiries.includes(s.name) ? s.name : services.develop
       {s.relatedServices && (
         <div class="block grid">
           <h2 class="sub">{L.related}</h2>
-          <p class="col related">{s.relatedServices.map((r) => <a class="lnk" href={pathFor({ kind: 'service', id: r }, locale)}>{services[r][locale].name}</a>)}</p>
+          <p class="col related">{s.relatedServices.map((r) => <a class="lnk" href={pathFor({ kind: 'service', id: r }, locale)}>{services[r][locale].name}</a>)}{id === 'development' && <a class="lnk" href={pathFor({ kind: 'blood' }, locale)}>{blood[locale].name}</a>}</p>
         </div>
       )}
     </section>
