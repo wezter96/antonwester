@@ -30,6 +30,9 @@ const page: PageRef = { kind: 'blood' };
         </div>
       ))}
       <div class="wide">
+        <div class="scroll chart" tabindex="0" role="region" aria-label={c.bench.caption}>
+          <img src={`/bloodhook-benchmark-${locale}.svg`} alt={c.bench.imageAlt} width="960" height="610" loading="lazy" decoding="async" />
+        </div>
         <div class="scroll" tabindex="0" role="region" aria-label={c.bench.caption}>
           <table>
             <caption>{c.bench.caption}</caption>
@@ -84,6 +87,8 @@ const page: PageRef = { kind: 'blood' };
   .col ul { margin: 0; padding-left: 1.2em; }
   .wide { max-width: 72rem; min-width: 0; }
   .scroll { overflow-x: auto; }
+  .chart { margin-bottom: clamp(32px, 4vw, 56px); }
+  .chart img { display: block; width: 100%; min-width: 620px; height: auto; }
   table { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   caption { text-align: left; font-weight: 700; margin-bottom: 12px; }
   th, td { padding: 12px 16px 12px 0; text-align: right; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }

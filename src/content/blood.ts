@@ -13,7 +13,7 @@ export interface BloodContent {
   about: { heading: string; paragraphs: string[]; link: string };
   projectsHeading: string;
   projects: BloodProject[];
-  bench: { caption: string; columns: string[]; rows: string[][]; note: string };
+  bench: { imageAlt: string; caption: string; columns: string[]; rows: string[][]; note: string };
   code: { caption: string };
   help: { heading: string; intro: string; list: string[] };
   fit: { heading: string; paragraphs: string[] };
@@ -72,12 +72,14 @@ export const blood: L10n<BloodContent> = {
       },
     ],
     bench: {
+      imageAlt: 'Stapeldiagram: bloodhook är snabbare än lefthook, hk och prek i alla fyra mätningarna. Siffrorna finns i tabellen nedanför.',
       caption: 'bloodhook jämfört med andra hookverktyg, median av 40 rundor',
       columns: ['Test', 'bloodhook', 'lefthook', 'hk', 'prek'],
       rows: [
         ['Två små jobb', '3,9 ms', '11,0 ms', '9,9 ms', '8,0 ms'],
         ['Sex jobb på ändrade filer', '7,7 ms', '16,5 ms', '15,5 ms', '14,9 ms'],
         ['Hel git commit, 2 000 filer', '14,5 ms', '25,7 ms', '23,8 ms', '26,4 ms'],
+        ['CPU-tid för samma commit', '32,1 ms', '51,3 ms', '55,5 ms', '46,0 ms'],
       ],
       note: 'Mätt på en Ryzen 5 5600X med Ubuntu. Jobben gör nästan ingenting, så siffrorna gäller hookverktyget och inte era linters. En del av vinsten kommer från färre Git-anrop och inte från språket. Skript och rådata finns i repositoryt.',
     },
@@ -159,12 +161,14 @@ export const blood: L10n<BloodContent> = {
       },
     ],
     bench: {
+      imageAlt: 'Bar charts: bloodhook is faster than lefthook, hk and prek in all four measurements. The numbers are in the table below.',
       caption: 'bloodhook compared with other hook tools, median of 40 rounds',
       columns: ['Test', 'bloodhook', 'lefthook', 'hk', 'prek'],
       rows: [
         ['Two tiny jobs', '3.9 ms', '11.0 ms', '9.9 ms', '8.0 ms'],
         ['Six jobs on changed files', '7.7 ms', '16.5 ms', '15.5 ms', '14.9 ms'],
         ['Whole git commit, 2,000 files', '14.5 ms', '25.7 ms', '23.8 ms', '26.4 ms'],
+        ['CPU time for that commit', '32.1 ms', '51.3 ms', '55.5 ms', '46.0 ms'],
       ],
       note: 'Measured on a Ryzen 5 5600X running Ubuntu. The jobs do almost nothing, so the numbers cover the hook tool and not your linters. Part of the gain comes from fewer Git calls and not from the language. The script and raw data are in the repository.',
     },
