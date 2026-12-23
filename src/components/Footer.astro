@@ -17,7 +17,7 @@ const other = otherLocale(locale);
   <div class="cols">
     <nav aria-label={t.footer.services}>
       <p class="h">{t.footer.services}</p>
-      <ul>{SERVICE_IDS.map((id) => <li><a href={pathFor({ kind: 'service', id }, locale)}>{services[id][locale].name}</a></li>)}<li><a href={pathFor({ kind: 'blood' }, locale)}>{blood[locale].name}</a></li></ul>
+      <ul>{SERVICE_IDS.map((id) => <li><a href={pathFor({ kind: 'service', id }, locale)}>{services[id][locale].name}</a></li>)}</ul>
     </nav>
     <nav aria-label={t.footer.cities}>
       <p class="h">{t.footer.cities}</p>
@@ -34,6 +34,7 @@ const other = otherLocale(locale);
         <li><a href={pathFor({ kind: 'about' }, locale)}>{t.footer.about}</a></li>
         <li><a href={pathFor({ kind: 'prices' }, locale)}>{t.footer.prices}</a></li>
         <li><a href={pathFor({ kind: 'guideIndex' }, locale)}>{t.footer.guides}</a></li>
+        <li><a href={pathFor({ kind: 'blood' }, locale)}>{blood[locale].name}</a></li>
         <li><a href={pathFor({ kind: 'privacy' }, locale)}>{t.footer.privacy}</a></li>
         <li><a href={pathFor(page, other)} hreflang={other} lang={other}>{t.switchLabel}</a></li>
       </ul>

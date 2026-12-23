@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Contact from '../components/Contact.astro';
 import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import PageHero from '../components/PageHero.astro';
 import { blood, bloodSample, BLOOD_REPO } from '../content/blood';
-import { pathFor, type Locale, type PageRef } from '../content/routes';
+import type { Locale, PageRef } from '../content/routes';
 import { headForBlood } from '../lib/seo';
 
 interface Props { locale: Locale }
@@ -17,8 +16,21 @@ const page: PageRef = { kind: 'blood' };
 <Base head={headForBlood(locale)}>
   <Nav locale={locale} page={page} />
   <main id="main">
-    <PageHero locale={locale} h1={c.h1} promise={c.promise} intro={c.intro} />
+    <PageHero locale={locale} h1={c.h1} promise={c.promise} intro={c.intro} book={false} />
     <section class="copy" data-ground="fog2">
+      <div class="block grid">
+        <h2 class="sub side">{c.about.heading}</h2>
+        <div class="col">
+          {c.about.paragraphs.map((p) => <p>{p}</p>)}
+          <p><a class="lnk" href={BLOOD_REPO} rel="noopener">{c.about.link}</a></p>
+        </div>
+      </div>
+      <div class="block grid">
+        <h2 class="sub side">{c.fit.heading}</h2>
+        <div class="col">{c.fit.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </section>
+    <section class="copy" data-ground="fog">
       <h2 class="head">{c.projectsHeading}</h2>
       {c.projects.map((p) => (
         <div class="block grid">
@@ -53,33 +65,7 @@ const page: PageRef = { kind: 'blood' };
         <pre tabindex="0"><code>{bloodSample}</code></pre>
       </figure>
     </section>
-    <section class="copy" data-ground="fog">
-      <div class="block grid">
-        <h2 class="sub side">{c.about.heading}</h2>
-        <div class="col">
-          {c.about.paragraphs.map((p) => <p>{p}</p>)}
-          <p><a class="lnk" href={BLOOD_REPO} rel="noopener">{c.about.link}</a></p>
-        </div>
-      </div>
-      <div class="block grid">
-        <h2 class="sub side">{c.help.heading}</h2>
-        <div class="col"><p>{c.help.intro}</p><ul>{c.help.list.map((x) => <li>{x}</li>)}</ul></div>
-      </div>
-      <div class="block grid">
-        <h2 class="sub side">{c.fit.heading}</h2>
-        <div class="col">{c.fit.paragraphs.map((p) => <p>{p}</p>)}</div>
-      </div>
-      <div class="block grid">
-        <h2 class="sub side">{c.start.heading}</h2>
-        <div class="col">
-          {c.start.paragraphs.map((p) => <p>{p}</p>)}
-          <p><a class="lnk" href={pathFor({ kind: 'service', id: 'development' }, locale)}>{c.start.development}</a></p>
-          <p><a class="lnk" href={pathFor({ kind: 'prices' }, locale)}>{c.start.prices}</a></p>
-        </div>
-      </div>
-    </section>
     <Faq id="faq" heading={c.faqHeading} items={c.faq} />
-    <Contact locale={locale} inquiry={locale === 'sv' ? 'Annat' : 'Other'} />
   </main>
   <Footer locale={locale} page={page} />
 </Base>

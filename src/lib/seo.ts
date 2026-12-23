@@ -206,7 +206,6 @@ export function headForBlood(l: Locale): HeadProps {
   const url = urlFor(page, l);
   const c = blood[l];
   return base(page, l, c.seo.title, c.seo.description, [homeCrumb(l), { name: c.name, url }], [
-    serviceLd({ url, name: c.name, description: c.seo.description, locale: l }),
     {
       '@context': CTX, '@type': 'SoftwareSourceCode', '@id': `${url}#bloodhook`, name: 'bloodhook', description: c.projects[0].paragraphs[0],
       codeRepository: BLOODHOOK_REPO, programmingLanguage: 'Blood', license: 'https://opensource.org/licenses/MIT', author: { '@id': PERSON },
