@@ -17,6 +17,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  MIMALLOC_ALLOW_THP: "0"
+
 jobs:
   check:
     name: Typecheck, test & build
