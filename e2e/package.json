@@ -8,6 +8,6 @@
 	},
 	"devDependencies": {
 		"playwright-core": "1.66.1",
-		"spana-test": "0.41.0"
+		"spana-test": "0.46.0"
 	}
 }
