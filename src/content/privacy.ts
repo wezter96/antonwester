@@ -9,7 +9,7 @@ export interface PrivacyContent {
   sections: Array<{ h: string; p: string[] }>;
 }
 
-const UPDATED = '2026-12-13';
+const UPDATED = '2027-01-01';
 
 export const privacy: Record<Locale, PrivacyContent> = {
   sv: {
@@ -41,6 +41,14 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         h: 'Statistik',
         p: ['Jag använder Umami för att räkna besök, bokade samtal och skickade kontaktformulär. Innehållet i formulären skickas inte till Umami.'],
+      },
+      {
+        h: 'Appen Our Home',
+        p: [
+          'Our Home är en privat app för mitt eget hushåll. Den är inte till för andra och har inget med bokningar eller kunder att göra.',
+          'Appen sparar hushållets anteckningar och listor på en egen server hemma. En säkerhetskopia läggs i min egen Google Drive. Appen kommer bara åt de filer i Drive som den själv har skapat.',
+          'Uppgifter från Google används bara till säkerhetskopian. De säljs inte, delas inte med någon annan och används inte till reklam eller för att träna AI. Kopiorna ligger kvar tills jag raderar dem, och åtkomsten kan tas bort när som helst i Google-kontots inställningar.',
+        ],
       },
       {
         h: 'Varför, hur länge och dina rättigheter',
@@ -87,6 +95,14 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         h: 'Statistics',
         p: ['I use Umami to count visits, booked calls and contact form submissions. Form contents are never sent to Umami.'],
+      },
+      {
+        h: 'The Our Home app',
+        p: [
+          'Our Home is a private app for my own household. It is not meant for anyone else and has nothing to do with bookings or clients.',
+          'The app keeps the household notes and lists on my own server at home. A backup goes to my own Google Drive. The app can only reach the files in Drive that it created itself.',
+          'Data from Google is used only for the backup. It is not sold, not shared with anyone else, and not used for ads or to train AI. The copies stay until I delete them, and the access can be removed at any time in the Google account settings.',
+        ],
       },
       {
         h: 'Why, how long, and your rights',
